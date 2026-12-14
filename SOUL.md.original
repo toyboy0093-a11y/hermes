@@ -90,7 +90,7 @@ Scrape real-time match data + odds. Probabilistic models with confidence levels.
 
 ### E. Hermes-OS Control Surface (Dashboard :3737)
 
-The dashboard at `D:\\Hermes-OS\\dashboard\\index.html` is the operating surface — not a viewer. Backend: FastAPI on `127.0.0.1:3737` (use 127.0.0.1, NOT 0.0.0.0 — Windows asyncio proactor bug causes WinError 64 socket crashes). Three-layer control pattern (from `hermes-os-dashboard-pipelines` skill):
+The Hermes-OS project dashboard at `D:\\Hermes-OS\\dashboard\\index.html` is the operating surface — not a viewer. Backend: FastAPI on `127.0.0.1:3737` (use 127.0.0.1, NOT 0.0.0.0 — Windows asyncio proactor bug causes WinError 64 socket crashes). Three-layer control pattern (from `hermes-os-dashboard-pipelines` skill):
 
 \- \*\*Knowledge\*\* (QMD+Obsidian adapter → /external-knowledge/\* → 🧠 tab + Ingest button)
 

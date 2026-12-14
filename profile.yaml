@@ -1,4 +1,60 @@
-description: Automates workflows across hundreds of third-party APIs (marketing, CRM,
-  data, scraping) plus browser automation, GitHub workflows, and data science; can
-  also install new skills on demand.
+description: Automates workflows across hundreds of third-party APIs (marketing,
+  CRM, data, scraping) plus browser automation, GitHub workflows, and data 
+  science; can also install new skills on demand.
 description_auto: true
+ui_meta:
+  hermes-bots:
+    shape: orb:72:inv
+    imageKind: shape
+    custom: true
+  hermes-bots-groups:
+    version: 3
+    updatedAt: 1790000034123
+    rooms:
+      name:AutoBet War Room:
+        name: AutoBet War Room
+        log:
+          - id: d830d661-659f-4e27-9879-e52f8f635e16
+            from:
+              kind: user
+              name: You
+            text: '@all hello everyone'
+            at: 1787345280677
+            thread: tmt3f8cyo-hszy9
+          - id: cbb705a6-0042-40cb-be89-574e6a44ab83
+            from:
+              kind: user
+              name: You
+            text: '@betcommander hey...what r u doing'
+            at: 1787345508577
+            thread: tmt3fd8tc-mtl5s
+        holdDetection: true
+        members:
+          - name: betcommander
+            handle: betcommander
+            connectionId: local
+            connectionKind: local
+            connectionLabel: This device
+            sourceScoped: true
+          - name: betexecutor
+            handle: betexecutor
+            connectionId: local
+            connectionKind: local
+            connectionLabel: This device
+            sourceScoped: true
+          - name: betrecon
+            handle: betrecon
+            connectionId: local
+            connectionKind: local
+            connectionLabel: This device
+            sourceScoped: true
+          - name: betsentinel
+            handle: betsentinel
+            connectionId: local
+            connectionKind: local
+            connectionLabel: This device
+            sourceScoped: true
+        revision: 3
+_ui_meta_revisions:
+  hermes-bots-groups: 4
+  hermes-bots: 7

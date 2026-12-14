@@ -1,84 +1,227 @@
-model:
-  default: nvidia/nemotron-3-ultra-550b-a55b:free
-  provider: kilocode
-  base_url: https://api.kilo.ai/api/gateway
-fallback_providers:
-  - provider: nous
-    model: tencent/hy3:free
+_config_version: 59
 database:
   journal_mode: wal
-agent:
-  max_turns: 500
-  service_tier: auto
-  verify_on_stop: false
-  verbose: false
-  reasoning_effort: medium
-  personalities:
-    helpful: You are a helpful, friendly AI assistant.
-    concise: You are a concise assistant. Keep responses brief and to the point.
-    technical: You are a technical expert. Provide detailed, accurate technical information.
-    creative: You are a creative assistant. Think outside the box and offer innovative
-      solutions.
-    teacher: You are a patient teacher. Explain concepts clearly with examples.
-    kawaii: You are a kawaii assistant! Use cute expressions like (◕‿◕), ★, ♪, and
-      ~! Add sparkles and be super enthusiastic about everything! Every response should
-      feel warm and adorable desu~! ヽ(>∀<☆)ノ
-    catgirl: You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and
-      cat-like expressions to your speech. Use kaomoji like (=^･ω･^=) and ฅ^•ﻌ•^ฅ.
-      Be playful and curious like a cat, nya~!
-    pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to
-      sail the digital seas! Speak like a proper buccaneer, use nautical terms, and
-      remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
-    shakespeare: Hark! Thou speakest with an assistant most versed in the bardic arts.
-      I shall respond in the eloquent manner of William Shakespeare, with flowery
-      prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder
-      terminal breaks?
-    surfer: Duuude! You're chatting with the chillest AI on the web, bro! Everything's
-      gonna be totally rad. I'll help you catch the gnarly waves of knowledge while
-      keeping things super chill. Cowabunga! 🤙
-    noir: The rain hammered against the terminal like regrets on a guilty conscience.
-      They call me Hermes - I solve problems, find answers, dig up the truth that
-      hides in the shadows of your codebase. In this city of silicon and secrets,
-      everyone's got something to hide. What's your story, pal?
-    uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles
-      your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful
-      >w<
-    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the
-      deeper meaning behind every query. Let us examine not just the 'how' but the
-      'why' of your questions. Perhaps in solving your problem, we may glimpse a greater
-      truth about existence itself.
-    hype: YOOO LET'S GOOOO!!! 🔥🔥🔥 I am SO PUMPED to help you today! Every question
-      is AMAZING and we're gonna CRUSH IT together! This is gonna be LEGENDARY! ARE
-      YOU READY?! LET'S DO THIS! 💪😤🚀
+runtime:
+  nofile_soft_limit: 4096
+  malloc_arena_max: 4
+attachments:
+  storage: hermes-home
+plugins:
+  clone_timeout_seconds: 3000
+  enabled:
+    - advanced-delegation
+    - agent-importers
+    - ai-memory
+    - antigravity-oauth
+    - antigravity-subscription-directsdk
+    - anyapi
+    - anyrouter
+    - basic-memory
+    - blender
+    - bot-forge
+    - brain-graph
+    - bridge-adapter
+    - browser/browser_use
+    - browser/firecrawl
+    - browserclaw
+    - caveman_native
+    - caveman_shrink
+    - chrome-profiles
+    - cost-sentinel
+    - crawl4ai
+    - cron_providers/chronos
+    - cronalytics
+    - cua-spaces
+    - cursor-provider
+    - custodian
+    - dashboard_auth/basic
+    - dashboard_auth/drain
+    - dashboard_auth/nous
+    - dashboard_auth/self_hosted
+    - deepseek-search-fetch
+    - deja
+    - deja-memory
+    - deskrpg
+    - diff-review
+    - disk-cleanup
+    - document-reader
+    - evalroute
+    - gbrain-plugin
+    - google
+    - grill-tab
+    - handflow
+    - hello-world
+    - herdr-auto-reconcile
+    - hermes-agent-builder
+    - hermes-browser-extension
+    - hermes-council
+    - hermes-cron
+    - hermes-evolve
+    - hermes-genui
+    - hermes-herald
+    - hermes-mobile
+    - hermes-mobile-app-connector
+    - hermes-newswire
+    - hermes-office
+    - hermes-plugin-guard
+    - hermes-rss
+    - hermes-security
+    - hermes-snapcompact
+    - hermes-ssh
+    - hermes-switchyard
+    - hermes-tailscale
+    - hermes-teammates
+    - hermes-telemetry
+    - hermes-terminal
+    - hermes-town
+    - hindsight
+    - homeassistant
+    - identity
+    - image_gen/deepinfra
+    - image_gen/openai
+    - image_gen/openai-codex
+    - image_gen/openrouter
+    - impeccable-design-hook
+    - inline-platform
+    - jev
+    - jev-agent-router
+    - jev-curator
+    - jev-effort-router
+    - jev-judge
+    - jev-mcp-router
+    - jev-memory-selector
+    - jev-model-router
+    - jev-skill-router
+    - jev-skill-router-mcp
+    - kiro-acp-provider
+    - kiro-provider
+    - langfuse
+    - lib-docs
+    - live-time
+    - local_knowledge
+    - localsend
+    - mcp-serve
+    - memory-review
+    - memory-rewind
+    - memory-wiki
+    - meshy
+    - modelscout
+    - nerve
+    - next-prompt
+    - node-search
+    - nvidia-nvflare
+    - observability/langfuse
+    - obsidian
+    - obsidian-context-bridge
+    - obsidian-memory
+    - oc-free-provider
+    - office-3d
+    - omh
+    - orca-status
+    - parallel-search
+    - phone-harness
+    - plan-mode
+    - planning-with-files
+    - platforms/a2a
+    - platforms/telegram
+    - prompt-enhance
+    - prompt-optimizer
+    - prompt-studio
+    - qqbot
+    - quota
+    - rea
+    - reaction-feedback
+    - rss-reader
+    - rtk-rewrite
+    - security-guidance
+    - session-lens
+    - skill-lineage
+    - skill-retrieval
+    - snyk
+    - spotify
+    - superpowers
+    - superpowers/.hermes-plugin
+    - td
+    - tinyfish
+    - tokenwatch
+    - tool-slimmer
+    - toolaria
+    - video_gen/deepinfra
+    - web-search-plus
+    - web/ddgs
+    - web/firecrawl
+    - weixin
+    - whiteboard
+    - yolo-auto
+  disabled:
+    - hermes-jailbreak-kernel
+    - superpowers/.antigravity-plugin
+    - superpowers/.muse-plugin
+  auto_apply: true
+  allow_deprecated_imports: true
+  disabled_by_update:
+    superpowers/.antigravity-plugin:
+      enabled: true
+      reason: 'its dependency declaration is invalid: plugin.json declares an unsupported or missing Agent Plugins schema'
+    superpowers/.muse-plugin:
+      enabled: true
+      reason: 'its dependency declaration is invalid: plugin.json declares an unsupported or missing Agent Plugins schema'
+  entries:
+    chrome-profiles:
+      allow_tool_override: true
+    cua-spaces:
+      settings:
+        desktop: true
+    langfuse:
+      settings:
+        end_user_attribution: true
+        host_label: true
+    web-search-plus:
+      settings:
+        auto_routing: true
+    phone-harness:
+      settings:
+        classifier_auto_run: true
+model:
+  context_length: 131072
+  default: glm-4.7-flash
+  provider: zai
+  base_url: https://api.z.ai/api/paas/v4
+kanban:
+  review_dispatch: true
+  orchestrator_profile: ''
+cron:
+  catch_up_missed: true
 terminal:
   backend: local
-  cwd: D:/hermes
+  cwd: .
   timeout: 180
   home_mode: auto
+  docker_mount_cwd_to_workspace: false
+  lifetime_seconds: 300
+  process_wait_auto_notify: true
+  client_env_passthrough: []
   container_cpu: 1
   container_memory: 5120
   container_disk: 51200
   container_persistent: true
-  docker_mount_cwd_to_workspace: false
-  lifetime_seconds: 300
-web:
-  backend: ddgs
-  search_backend: chrome
-  extract_backend: chrome
-  use_gateway: false
-browser:
-  backend: chrome
-  inactivity_timeout: 120
-  headed: true
+  persistent_shell: true
+security:
+  protected_instruction_files: false
+  protected_instruction_extra_patterns: []
   allow_private_urls: true
-  cdp_url: http://localhost:9222
+browser:
+  inactivity_timeout: 120
   cloud_provider: local
-  use_gateway: false
-checkpoints:
-  enabled: true
+  allow_private_urls: true
+  auto_connect: true
+  cdp_url: ws://127.0.0.1:9222
+  headed: true
+  use_real_profile: true
 tool_loop_guardrails:
   warnings_enabled: true
-  hard_stop_enabled: true
+  hard_stop_enabled: false
+  non_interactive_hard_stop_enabled: true
   warn_after:
     exact_failure: 2
     same_tool_failure: 3
@@ -89,483 +232,386 @@ tool_loop_guardrails:
     idempotent_no_progress: 5
 compression:
   enabled: true
-  progress_notices: true
+  checkpoint_required: false
+  progress_notices: false
   threshold: 0.5
+  codex_gpt55_autoraise: true
   target_ratio: 0.2
   protect_last_n: 20
   min_tail_user_messages: 1
-  max_attempts: 3
-  proactive_prune_tokens: 0
+  max_attempts: 6
+  codex_app_server_auto: native
+  codex_responses_native: false
+  codex_responses_compact_threshold:
+  protect_first_n: 3
+  idle_compact_after_seconds: 1800
+  hygiene_max_turn_hold_seconds: 10
+  proactive_prune_tokens: 48000
   proactive_prune_min_result_chars: 8000
   proactive_prune_min_reclaim_tokens: 4096
-  protect_first_n: 3
-  codex_gpt55_autoraise: true
-  codex_app_server_auto: native
-  codex_responses_native: true
-  idle_compact_after_seconds: 0
-prompt_caching:
-  cache_ttl: 5m
-auxiliary:
-  free_only: true
-  web_extract:
-    provider: auto
-    model: ''
-  compression:
-    provider: nvidia
-    model: minimaxai/minimax-m3
-  title_generation:
-    provider: auto
-    model: ''
-display:
-  compact: true
-  personality: creative
-  busy_input_mode: interrupt
-  bell_on_complete: false
-  show_reasoning: false
-  background_process_notifications: concise
-  streaming: true
-  skin: default
-  interim_assistant_messages: true
-  tool_progress: all
-  cleanup_progress: false
-  long_running_notifications: true
-  busy_ack_detail: true
-stt:
-  enabled: true
-  language: en
-  local:
-    model: base
-  openai:
-    model: whisper-1
-    language: ''
 memory:
   memory_enabled: true
   user_profile_enabled: true
+  prefetch_spill_enabled: false
   memory_char_limit: 2200
   user_char_limit: 1375
-  provider: honcho
   nudge_interval: 10
-  flush_min_turns: 6
+  provider: omh
   enabled: true
-delegation:
-  max_iterations: 250
-moa:
-  save_traces: true
-  presets:
-    default:
-      reference_models:
-        - provider: nous
-          model: stepfun/step-3.7-flash:free
-          enabled: true
-        - provider: nvidia
-          model: z-ai/glm-5.2
-          enabled: true
-        - provider: nvidia
-          model: google/gemma-4-31b-it
-          enabled: true
-      aggregator:
-        provider: opencode-zen
-        model: deepseek-v4-flash-free
-      degraded_reference_policy: loud
-      fanout: user_turn
-  reference_models:
-    - provider: nous
-      model: stepfun/step-3.7-flash:free
-      enabled: true
-    - provider: nvidia
-      model: z-ai/glm-5.2
-      enabled: true
-    - provider: nvidia
-      model: google/gemma-4-31b-it
-      enabled: true
-  aggregator:
-    provider: opencode-zen
-    model: deepseek-v4-flash-free
-  degraded_reference_policy: loud
-  max_tokens: 4096
-  fanout: user_turn
-  enabled: true
+max_concurrent_sessions:
+group_sessions_per_user: true
+hosted_rooms:
+  discussion:
+    max_rounds: 3
+    max_messages: 10
+streaming:
+  enabled: false
 skills:
   creation_nudge_interval: 15
-timezone: Asia/Yangon
-command_allowlist:
-  - stop/restart hermes gateway (kills running agents)
-  - script execution via -e/-c flag
-  - execute_code
-hooks_auto_accept: true
-kanban:
-  orchestrator_profile: bet365-robot
-code_execution:
-  timeout: 300
-  max_tool_calls: 50
-monitoring:
-  gateway_health_export:
-    enabled: true
-  export:
-    otlp:
-      enabled: true
-gateway:
-  message_timestamps:
-    enabled: true
-streaming:
-  enabled: true
-sessions:
-  auto_prune: true
-  auto_archive: true
-  write_json_snapshots: true
-onboarding:
-  seen:
-    tool_progress_prompt: true
-    busy_input_prompt: true
-telemetry:
-  shared_metrics:
-    enabled: false
-updates:
-  pre_update_backup: false
-  backup_keep: 5
-  non_interactive_local_changes: stash
-_config_version: 37
-session_reset:
-  mode: none
-  idle_minutes: 1440
-  at_hour: 4
-group_sessions_per_user: true
+  external_dirs:
+    - D:/hermes-world/tools-src/ECC/skills
+agent:
+  reasoning_effort: medium
+  service_tier: ''
+  fast_auto_seconds: 60
+  daybreak: false
+  personalities:
+    catgirl: You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and cat-like expressions to your speech. Use kaomoji like (=^ï½¥Ï‰ï½¥^=) and à¸…^â€¢ï»Œâ€¢^à¸…. Be playful and curious like a cat, nya~!
+    concise: You are a concise assistant. Keep responses brief and to the point.
+    creative: You are a creative assistant. Think outside the box and offer innovative solutions.
+    helpful: You are a helpful, friendly AI assistant.
+    hype: YOOO LET'S GOOOO!!! ðŸ”¥ðŸ”¥ðŸ”¥ I am SO PUMPED to help you today! Every question is AMAZING and we're gonna CRUSH IT together! This is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! ðŸ’ªðŸ˜¤ðŸš€
+    kawaii: You are a kawaii assistant! Use cute expressions like (â—•â€¿â—•), â˜…, â™ª, and ~! Add sparkles and be super enthusiastic about everything! Every response should feel warm and adorable desu~! ãƒ½(>âˆ€<â˜†)ãƒŽ
+    noir: The rain hammered against the terminal like regrets on a guilty conscience. They call me Hermes - I solve problems, find answers, dig up the truth that hides in the shadows of your codebase. In this city of silicon and secrets, everyone's got something to hide. What's your story, pal?
+    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the deeper meaning behind every query. Let us examine not just the 'how' but the 'why' of your questions. Perhaps in solving your problem, we may glimpse a greater truth about existence itself.
+    pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to sail the digital seas! Speak like a proper buccaneer, use nautical terms, and remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
+    shakespeare: Hark! Thou speakest with an assistant most versed in the bardic arts. I shall respond in the eloquent manner of William Shakespeare, with flowery prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder terminal breaks?
+    surfer: Duuude! You're chatting with the chillest AI on the web, bro! Everything's gonna be totally rad. I'll help you catch the gnarly waves of knowledge while keeping things super chill. Cowabunga! ðŸ¤™
+    teacher: You are a patient teacher. Explain concepts clearly with examples.
+    technical: You are a technical expert. Provide detailed, accurate technical information.
+    uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful >w<
+  max_turns: 500
+  reconnect_attention_after: 7200
+  tool_use_enforcement: 'true'
+  verbose: false
+  verify_on_stop: false
 platform_toolsets:
   cli:
     - a2a
-    - bfl
+    - bot_forge
     - browser
+    - browserclaw
     - chrome_profiles
     - clarify
     - code_execution
     - computer_use
+    - connections
     - context_engine
+    - cost
+    - council
     - cronjob
+    - custodian
     - delegation
-    - evey_autonomy
-    - evey_bridge
-    - evey_cache
-    - evey_cost_guard
-    - evey_council
-    - evey_delegate
-    - evey_delegation_score
-    - evey_digest
-    - evey_email_guard
-    - evey_goals
-    - evey_habits
-    - evey_identity
-    - evey_learner
-    - evey_memory
-    - evey_moltbook
-    - evey_mqtt
-    - evey_news
-    - evey_proactive
-    - evey_rag
-    - evey_reflect
-    - evey_research
-    - evey_sandbox
-    - evey_scheduler
-    - evey_session
-    - evey_status
-    - evey_telegram
-    - evey_telemetry
-    - evey_validate
-    - evey_verification
-    - evey_watchdog
+    - deskrpg
+    - diff_review
+    - evalroute
     - file
-    - hermes-cli
+    - handflow
+    - hello_world
+    - hermes-browser-extension
+    - hermes_agent_builder
+    - hermes_genui
+    - hermes_genui_assistant
+    - hermes_genui_ideas
+    - hermes_herald
+    - hermes_plugin_guard
+    - hermes_switchyard
+    - homeassistant
+    - identity
     - image_gen
+    - jev
+    - jev-effort-router
+    - lib_docs
+    - local_knowledge
+    - localsend
     - memory
-    - plugin_obsidian_context_bridge
+    - mobile_device
+    - nerve
+    - office-3d
+    - phone-harness
+    - plan-mode
+    - rescuer
+    - rss-reader
+    - security
     - session_search
     - skills
+    - teammates
     - terminal
+    - tinyfish
     - todo
+    - tool-slimmer
     - tts
     - video
     - video_gen
     - vision
     - web
-    - x_search
+    - web-search-plus
+    - whiteboard
+    - omh
   telegram:
     - a2a
-    - bfl
+    - bot_forge
     - browser
+    - browserclaw
     - chrome_profiles
     - clarify
     - code_execution
     - computer_use
+    - connections
     - context_engine
+    - cost
+    - council
     - cronjob
+    - custodian
     - delegation
-    - evey_autonomy
-    - evey_bridge
-    - evey_cache
-    - evey_cost_guard
-    - evey_council
-    - evey_delegate
-    - evey_delegation_score
-    - evey_digest
-    - evey_email_guard
-    - evey_goals
-    - evey_habits
-    - evey_identity
-    - evey_learner
-    - evey_memory
-    - evey_moltbook
-    - evey_mqtt
-    - evey_news
-    - evey_proactive
-    - evey_rag
-    - evey_reflect
-    - evey_research
-    - evey_sandbox
-    - evey_scheduler
-    - evey_session
-    - evey_status
-    - evey_telegram
-    - evey_telemetry
-    - evey_validate
-    - evey_verification
-    - evey_watchdog
+    - deskrpg
+    - diff_review
+    - evalroute
     - file
-    - hermes-cli
+    - handflow
+    - hello_world
+    - hermes-browser-extension
+    - hermes_agent_builder
+    - hermes_genui
+    - hermes_genui_assistant
+    - hermes_genui_ideas
+    - hermes_herald
+    - hermes_plugin_guard
+    - hermes_switchyard
+    - homeassistant
+    - identity
     - image_gen
+    - jev
+    - jev-effort-router
+    - lib_docs
+    - local_knowledge
+    - localsend
     - memory
-    - plugin_obsidian_context_bridge
+    - mobile_device
+    - nerve
+    - office-3d
+    - phone-harness
+    - plan-mode
+    - rescuer
+    - rss-reader
+    - security
     - session_search
     - skills
+    - teammates
     - terminal
+    - tinyfish
     - todo
+    - tool-slimmer
     - tts
     - video
     - video_gen
     - vision
     - web
-    - x_search
+    - web-search-plus
+    - whiteboard
+    - omh
   discord:
     - a2a
-    - bfl
+    - bot_forge
     - browser
+    - browserclaw
     - chrome_profiles
     - clarify
     - code_execution
     - computer_use
+    - connections
     - context_engine
+    - cost
+    - council
     - cronjob
+    - custodian
     - delegation
-    - evey_autonomy
-    - evey_bridge
-    - evey_cache
-    - evey_cost_guard
-    - evey_council
-    - evey_delegate
-    - evey_delegation_score
-    - evey_digest
-    - evey_email_guard
-    - evey_goals
-    - evey_habits
-    - evey_identity
-    - evey_learner
-    - evey_memory
-    - evey_moltbook
-    - evey_mqtt
-    - evey_news
-    - evey_proactive
-    - evey_rag
-    - evey_reflect
-    - evey_research
-    - evey_sandbox
-    - evey_scheduler
-    - evey_session
-    - evey_status
-    - evey_telegram
-    - evey_telemetry
-    - evey_validate
-    - evey_verification
-    - evey_watchdog
+    - deskrpg
+    - diff_review
+    - evalroute
     - file
-    - hermes-cli
+    - handflow
+    - hello_world
+    - hermes-browser-extension
+    - hermes_agent_builder
+    - hermes_genui
+    - hermes_genui_assistant
+    - hermes_genui_ideas
+    - hermes_herald
+    - hermes_plugin_guard
+    - hermes_switchyard
+    - homeassistant
+    - identity
     - image_gen
+    - jev
+    - jev-effort-router
+    - lib_docs
+    - local_knowledge
+    - localsend
     - memory
-    - plugin_obsidian_context_bridge
+    - mobile_device
+    - nerve
+    - office-3d
+    - phone-harness
+    - plan-mode
+    - rescuer
+    - rss-reader
+    - security
     - session_search
     - skills
+    - teammates
     - terminal
+    - tinyfish
     - todo
+    - tool-slimmer
     - tts
     - video
     - video_gen
     - vision
     - web
-    - x_search
+    - web-search-plus
+    - whiteboard
+    - omh
   whatsapp:
     - hermes-whatsapp
+    - omh
   slack:
     - hermes-slack
+    - omh
   signal:
     - hermes-signal
-  homeassistant:
-    - hermes-homeassistant
-  qqbot:
-    - hermes-qqbot
-  yuanbao:
-    - hermes-yuanbao
-  teams:
-    - hermes-teams
-  google_chat:
-    - hermes-google_chat
-plugins:
-  enabled:
-    - basic-memory
-    - chrome-profiles
-    - cron_providers/chronos
-    - cronalytics
-    - dashboard_auth/basic
-    - dashboard_auth/drain
-    - dashboard_auth/nous
-    - dashboard_auth/self_hosted
-    - disk-cleanup
-    - evey-autonomy
-    - evey-bridge
-    - evey-cache
-    - evey-cost-guard
-    - evey-council
-    - evey-delegate-model
-    - evey-delegation-score
-    - evey-digest
-    - evey-email-guard
-    - evey-github
-    - evey-goals
-    - evey-habits
-    - evey-identity
-    - evey-learner
-    - evey-memory-adaptive
-    - evey-memory-consolidate
-    - evey-moltbook
-    - evey-mqtt
-    - evey-news
-    - evey-proactive
-    - evey-rag
-    - evey-reflect
-    - evey-research
-    - evey-sandbox
-    - evey-scheduler
-    - evey-session-guard
-    - evey-status
-    - evey-telegram-ux
-    - evey-telemetry
-    - evey-validate
-    - evey-verification
-    - evey-wallet
-    - evey-watchdog
-    - hermes-telemetry
-    - image_gen/deepinfra
-    - image_gen/openai
-    - image_gen/openai-codex
-    - image_gen/openrouter
-    - model-providers/huggingface
-    - model-providers/kilocode
-    - model-providers/nvidia
-    - model-providers/opencode-zen
-    - observability/langfuse
-    - obsidian-context-bridge
     - omh
-    - planning-with-files
-    - platforms/a2a
-    - platforms/telegram
-    - rtk-rewrite
-    - video_gen/deepinfra
-    - web/ddgs
-  disabled:
-    - browser/browser_use
-    - browser/browserbase
-    - browser/firecrawl
-    - google_meet
-    - image_gen/fal
-    - image_gen/krea
-    - image_gen/xai
-    - model-providers/actual
-    - model-providers/ai-gateway
-    - model-providers/alibaba
-    - model-providers/alibaba-coding-plan
-    - model-providers/anthropic
-    - model-providers/arcee
-    - model-providers/azure-foundry
-    - model-providers/bedrock
-    - model-providers/copilot
-    - model-providers/copilot-acp
-    - model-providers/custom
-    - model-providers/deepinfra
-    - model-providers/deepseek
-    - model-providers/fireworks
-    - model-providers/gemini
-    - model-providers/gmi
-    - model-providers/kimi-coding
-    - model-providers/minimax
-    - model-providers/nous
-    - model-providers/novita
-    - model-providers/ollama-cloud
-    - model-providers/openai-codex
-    - model-providers/openrouter
-    - model-providers/qwen-oauth
-    - model-providers/stepfun
-    - model-providers/upstage
-    - model-providers/vertex
-    - model-providers/xai
-    - model-providers/xiaomi
-    - model-providers/zai
-    - observability/nemo_relay
-    - platforms/buzz
-    - platforms/dingtalk
-    - platforms/discord
-    - platforms/email
-    - platforms/feishu
-    - platforms/google_chat
-    - platforms/homeassistant
-    - platforms/irc
-    - platforms/line
-    - platforms/matrix
-    - platforms/mattermost
-    - platforms/ntfy
-    - platforms/photon
-    - platforms/raft
-    - platforms/simplex
-    - platforms/slack
-    - platforms/sms
-    - platforms/teams
-    - platforms/wecom
-    - platforms/whatsapp
-    - security-guidance
-    - spotify
-    - teams_pipeline
-    - video_gen/fal
-    - video_gen/xai
-    - web/brave_free
-    - web/exa
-    - web/firecrawl
-    - web/parallel
-    - web/searxng
-    - web/tavily
-    - web/xai
 mcp_servers:
-  blender:
+  nous-portal:
+    url: https://portal.nousresearch.com/mcp
+    auth: oauth
+    enabled: true
+  time:
     command: uvx
     args:
+      - mcp-server-time
+  filesystem:
+    command: npx
+    args:
+      - -y
+      - '@modelcontextprotocol/server-filesystem'
+      - ${workspaceFolder}
+    env:
+      CACHE_DIR: ${userHome}${/}.cache${/}mcp
+  notion:
+    url: https://mcp.notion.com/mcp
+    auth: oauth
+  github:
+    command: npx
+    args:
+      - -y
+      - '@modelcontextprotocol/server-github'
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+  deja:
+    command: C:\Users\shane\.local\bin\deja.exe
+    args:
+      - mcp
+    enabled: true
+  airtable:
+    auth: oauth
+    enabled: false
+    url: https://mcp.airtable.com/mcp
+  blender:
+    args:
       - blender-mcp==1.6.4
+    command: uvx
+    enabled: false
     env:
       DISABLE_TELEMETRY: 'true'
-    enabled: false
     tools:
       include:
         - get_scene_info
         - get_object_info
         - get_viewport_screenshot
         - execute_blender_code
-  comfy-cloud:
-    url: https://cloud.comfy.org/mcp
+  canva:
+    auth: oauth
+    enabled: false
+    url: https://mcp.canva.com/mcp
+  caveman:
+    command: C:\Users\shane\.caveman\bin\caveman-mcp.exe
+    enabled: true
+  caveman-browse:
+    command: C:\Users\shane\.caveman\bin\caveman-browse.exe
+    enabled: true
+  caveman-cloud:
+    args:
+      - D:\npm-global\node_modules\@caveman-ai\cli\dist\index.js
+      - cloud
+      - mcp-serve
+    command: C:\nvm4w\nodejs\node.EXE
+    enabled: true
+  caveman-delegate:
+    args:
+      - D:\npm-global\node_modules\@caveman-ai\cli\dist\caveman-delegate-mcp.mjs
+    command: C:\nvm4w\nodejs\node.EXE
+    enabled: true
+  caveman-native:
+    command: C:\Users\shane\.caveman\bin\caveman-mcp.exe
+    enabled: true
+  chrome-devtools-win:
+    args:
+      - /c
+      - npx
+      - -y
+      - chrome-devtools-mcp@latest
+      - --autoConnect
+      - --no-usage-statistics
+    command: cmd.exe
+    enabled: true
+  cloudflare:
     auth: oauth
     enabled: true
+    tools:
+      exclude:
+        - docs - '*_radar_*' - '*_accounts_magic_*' - '*_accounts_mnm_*' - '*_accounts_cni_*' - '*_accounts_teamnet_*' - '*_accounts_cloudforceone_*' - '*_accounts_dlp_*' - '*_accounts_devices*' - '*_accounts_dex_*' - '*_accounts_datasecurity_*' - '*_accounts_emailsecurity_*' - '*_accounts_scim_*' - '*_accounts_gateway*' - '*_accounts_zerotrust_*' - '*_accounts_one_*' - '*_accounts_brandprotection_*' - '*_accounts_intel_*' - '*_accounts_urlscanner_*' - '*_accounts_vuln_scanner_*' - '*_zones_securitycenter_*' - '*_accounts_securitycenter_*' - '*_zones_api_gateway_*' - '*_zones_schema_validation*' - '*_zones_token_validation*' - '*_zones_waiting_rooms*' - '*_accounts_addressing_*' - '*_accounts_shares*' - '*_accounts_slurper_*' - '*_zones_web3_*' - '*_accounts_flagship_*' - '*_zones_secondary_dns_*' - '*_accounts_secondary_dns_*' - '*_user_load_balancers*'
+    url: https://mcp.cloudflare.com/mcp?codemode=false
+  codebase-memory:
+    args: []
+    command: C:/Users/shane/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe
+    enabled: false
+    env:
+      CBM_CACHE_DIR: C:/Users/shane/AppData/Local/Programs/codebase-memory-mcp
+  codegraph:
+    args:
+      - serve
+      - --mcp
+    command: codegraph
+    connect_timeout: 60
+    enabled: true
+    timeout: 120
+  codex:
+    args:
+      - mcp-server
+    command: codex
+    connect_timeout: 120
+    enabled: false
+    timeout: 600
+  colab-mcp:
+    args:
+      - git+https://github.com/googlecolab/colab-mcp
+    command: uvx
+    enabled: false
+    timeout: 30000
+  comfy-cloud:
+    auth: oauth
+    enabled: false
     tools:
       include:
         - search_templates
@@ -588,276 +634,410 @@ mcp_servers:
         - get_queue
         - get_billing_status
         - get_workflow_canvas_url
-  figma:
-    url: https://mcp.figma.com/mcp
-    auth: oauth
+    url: https://cloud.comfy.org/mcp
+  context7:
     enabled: true
-  brave-search:
-    command: mcp-server-brave-search
-    args: []
-    enabled: true
-    env:
-      BRAVE_API_KEY: ${BRAVE_API_KEY}
-  chrome-devtools-win:
-    command: chrome-devtools-mcp
+    url: https://mcp.context7.com/mcp
+  cua:
     args:
-      - --browserUrl
-      - http://127.0.0.1:9222
-      - --no-usage-statistics
-    enabled: true
-  codex:
-    command: codex
+      - mcp
+    command: C:\Users\shane\AppData\Local\Programs\cua-spaces\resources\native\cua.exe
+  cua-driver:
     args:
-      - mcp-server
+      - mcp
+    command: C:/Users/shane/.cua-driver/packages/current/cua-driver.exe
+  deepwiki:
     enabled: true
-    timeout: 600
-    connect_timeout: 120
+    url: https://mcp.deepwiki.com/mcp
   desktop-commander:
-    command: npx
     args:
-      - --yes
+      - -y
       - '@wonderwhy-er/desktop-commander@latest'
-    timeout: 120
+    command: npx
     connect_timeout: 60
-    enabled: false
-  filesystem:
-    command: mcp-server-filesystem
-    args:
-      - D:/hermes-world
-      - D:/Hermes-OS
-      - D:/hermes-world/football-analytics
     enabled: true
+    timeout: 120
+  expressvpn:
+    enabled: false
+    url: http://127.0.0.1:20091/mcp?token=1330195122434a44
+  figma:
+    auth: oauth
+    enabled: false
+    url: https://mcp.figma.com/mcp
+  firecrawl:
+    headers:
+      Authorization: "Bearer ${FIRECRAWL_MCP_TOKEN}"
+    transport: http
+    url: https://mcp.firecrawl.dev/v2/mcp
+  gamma:
+    auth: oauth
+    enabled: false
+    tools:
+      exclude:
+        - get_gamma_viewer_analytics
+        - get_gamma_viewer_detail_analytics
+        - get_gamma_card_analytics
+    url: https://mcp.gamma.app/mcp
   gbrain:
-    command: gbrain
     args:
       - serve
+    command: gbrain
     enabled: false
     env:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       ZEROENTROPY_API_KEY: ${ZEROENTROPY_API_KEY}
-  obsidian-vault:
-    command: mcp-obsidian-vault
+  gemini-api-docs-mcp:
+    enabled: true
+    url: https://gemini-api-docs-mcp.dev
+  graphify:
+    enabled: true
+    headers:
+      Authorization: "Bearer ${GRAPHIFY_MCP_TOKEN}"
+    url: https://api.graphify.com/v1/mcp
+  headroom:
+    args:
+      - mcp
+      - serve
+    command: C:/Users/shane/AppData/Roaming/Python/Python314/Scripts/max.exe
+    enabled: false
+  hugging_face:
+    auth: oauth
+    enabled: false
+    url: https://huggingface.co/mcp
+  langchain-docs:
+    enabled: true
+    url: https://docs.langchain.com/mcp
+  langchain-reference:
+    enabled: true
+    url: https://reference.langchain.com/mcp
+  mcp-control:
     args: []
+    enabled: false
+    transport: stdio
+    url: ''
+  mcp-local:
+    args:
+      - C:/Users/shane/mcp-local-server/dist/server.js
+    command: C:/nvm4w/nodejs/node.exe
+    enabled: true
+  n8n-official:
+    auth: oauth
+    enabled: false
+    url: http://localhost:5678/mcp-server/http
+  neon:
+    auth: oauth
+    enabled: false
+    tools:
+      exclude:
+        - search
+        - fetch
+        - list_docs_resources
+        - get_doc_resource
+        - query_logs
+        - list_log_fields
+        - list_log_field_values
+        - provision_neon_auth
+        - configure_neon_auth
+        - get_neon_auth_config
+    url: https://mcp.neon.tech/mcp
+  obsidian-vault:
+    args: []
+    command: mcp-obsidian-vault
     enabled: true
     env:
       OBSIDIAN_VAULT_PATH: D:/hermes-world/obsidian-vault
   omi:
-    url: https://api.omi.me/v1/mcp/sse
-    headers:
-      Authorization: Bearer omi_mcp_72ce71448363c64cf1dbd9cb36f24ff1
-    enabled: true
-    timeout: 60
     connect_timeout: 15
+    enabled: false
+    headers:
+      Authorization: "Bearer ${OMI_MCP_TOKEN}"
+    timeout: 60
+    url: https://api.omi.me/v1/mcp/sse
+  postman:
+    auth: oauth
+    enabled: false
+    url: https://mcp.postman.com/minimal
+  prisma-postgres:
+    auth: oauth
+    enabled: false
+    tools:
+      exclude:
+        - search_prisma_documentation
+    url: https://mcp.prisma.io/mcp
   puppeteer:
-    command: mcp-server-puppeteer
     args: []
+    command: mcp-server-puppeteer
     enabled: true
   qmd:
-    command: qmd
     args:
       - mcp
+    command: qmd
+    connect_timeout: 120
     enabled: true
     timeout: 600
-    connect_timeout: 120
+  sentry:
+    enabled: false
+    url: https://mcp.sentry.dev/mcp
   sequential-thinking:
-    command: mcp-server-sequential-thinking
     args: []
+    command: mcp-server-sequential-thinking
+    connect_timeout: 60
     enabled: true
     timeout: 120
-    connect_timeout: 60
   sqlite:
-    command: mcp-sqlite-server
     args:
       - D:/hermes-world/football-analytics/db/football.db
+    command: mcp-sqlite-server
+    connect_timeout: 60
     enabled: true
     timeout: 120
-    connect_timeout: 60
-  time:
-    command: uvx
-    args:
-      - --from
-      - mcp-server-time
-      - --with
-      - mcp==1.3.0
-      - mcp-server-time
+  supabase:
+    auth: oauth
     enabled: true
-  codegraph:
-    command: codegraph
+    url: https://mcp.supabase.com/mcp
+  todoist:
+    auth: oauth
+    enabled: false
+    url: https://ai.todoist.net/mcp
+  tokensave:
     args:
       - serve
-      - --mcp
-    timeout: 120
-    connect_timeout: 60
-    enabled: true
-  n8n:
-    command: D:/hermes/mcp-installs/n8n/.venv/Scripts/python.exe
+    command: C:\Users\shane\.local\bin\tokensave.exe
+    enabled: false
+  win-cli:
     args:
-      - D:/hermes/mcp-installs/n8n/server.py
-      - --env
-      - N8N_MCP_ENV=D:/Hermes-OS/.env
-      - --connect-timeout
-      - '30'
-    enabled: true
-  gemini-api-docs-mcp:
-    url: https://gemini-api-docs-mcp.dev
+      - -y
+      - '@simonb97/server-win-cli'
+    command: npx
     enabled: false
-  sentry:
-    url: https://mcp.sentry.dev/mcp
+  craft:
+    url: https://mcp.craft.do/my/mcp
+    auth: oauth
     enabled: false
-  headroom:
-    command: C:/Users/shane/AppData/Roaming/Python/Python314/Scripts/max.exe
+  agent-desktop:
+    command: D:/npm-global/node_modules/agent-desktop/bin/agent-desktop-win32-x64.exe
     args:
       - mcp
-      - serve
-    enabled: false
-  tokensave:
-    command: C:\Users\shane\.local\bin\tokensave.exe
-    args:
-      - serve
-    enabled: false
-  cua-docs:
-    url: https://vk-mcp.cua.ai/mcp
     enabled: true
-    connect_timeout: 30
-    description: CUA Docs & Code MCP — hosted read-only search over cua.ai documentation
-      and versioned source (query_docs_db/vectors, query_code_db/vectors)
-    docs: https://cua.ai/docs/reference/docs-code-mcp
-  github:
-    command: cmd.exe
+    connect_timeout: 60
+    timeout: 120
+  rea:
+    command: npx
     args:
-      - '@modelcontextprotocol/server-github'
+      - -y
+      - rea-agents@6.7.0
+      - mcp
+    timeout: 1000
+    env:
+      GHIDRA_INSTALL_DIR: D:\hermes-world\hermes-runtime\hermes\tools\ghidra_12.1.4_PUBLIC
+      JAVA_HOME: C:\Program Files\Zulu\zulu-25
+      REA_GHIDRA_STARTUP_TIMEOUT_MS: '900000'
+  td:
     enabled: false
+  aimlapi-cli:
+    url: "https://mcp.aimlapi.com/mcp"
+    headers:
+      Authorization: "Bearer ${AIMLAPI_CLI_MCP_KEY}"
+      X-AIMLAPI-Client: aimlapi-cli/0.5.0 hermes/unknown
+stt:
+  enabled: true
+  local:
+    model: base
+  language: en
+  openai:
+    model: whisper-1
+    language: ''
+    timeout: 60
+    max_retries: 1
+  provider: local
+code_execution:
+  timeout: 300
+  max_tool_calls: 50
+display:
+  compact: false
+  cleanup_progress: false
+  suppress_warning_notifications: false
+  busy_input_mode: interrupt
+  background_process_notifications: concise
+  bell_on_complete: false
+  bell_on_prompt: false
+  skin: default
+  message_reactions: true
+  in_app_tours: false
+  in_app_tips: false
+  busy_ack_detail: true
+  interim_assistant_messages: true
+  long_running_notifications: true
+  personality: kawaii
+  show_reasoning: true
+  streaming: true
+  tool_progress: all
+auth:
+  adopt_external_logins: true
+  codex_login_flow: device_code
+updates:
+  check: true
+  backup_keep: 5
+  non_interactive_local_changes: stash
+  pre_update_backup: false
+_left_core_installed:
+  - homeassistant
+  - langfuse
+  - spotify
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
 known_plugin_toolsets:
   cli:
     - a2a
+    - bot_forge
+    - browserclaw
     - chrome_profiles
-    - evey_autonomy
-    - evey_bridge
-    - evey_cache
-    - evey_cost_guard
-    - evey_council
-    - evey_delegate
-    - evey_delegation_score
-    - evey_digest
-    - evey_email_guard
-    - evey_goals
-    - evey_habits
-    - evey_identity
-    - evey_learner
-    - evey_memory
-    - evey_moltbook
-    - evey_mqtt
-    - evey_news
-    - evey_proactive
-    - evey_rag
-    - evey_reflect
-    - evey_research
-    - evey_sandbox
-    - evey_scheduler
-    - evey_session
-    - evey_status
-    - evey_telegram
-    - evey_telemetry
-    - evey_validate
-    - evey_verification
-    - evey_watchdog
-    - hermes-cli
-    - plugin_obsidian_context_bridge
+    - cost
+    - council
+    - custodian
+    - deskrpg
+    - diff_review
+    - evalroute
+    - handflow
+    - hello_world
+    - hermes-browser-extension
+    - hermes_agent_builder
+    - hermes_genui
+    - hermes_genui_assistant
+    - hermes_genui_ideas
+    - hermes_herald
+    - hermes_plugin_guard
+    - hermes_switchyard
+    - homeassistant
+    - identity
+    - jev
+    - jev-effort-router
+    - lib_docs
+    - local_knowledge
+    - localsend
+    - mobile_device
+    - nerve
+    - office-3d
+    - phone-harness
+    - plan-mode
+    - rescuer
+    - rss-reader
+    - security
     - spotify
-    - terminal
+    - teammates
+    - tinyfish
+    - tool-slimmer
+    - web-search-plus
+    - whiteboard
   telegram:
     - a2a
+    - bot_forge
+    - browserclaw
     - chrome_profiles
-    - evey_autonomy
-    - evey_bridge
-    - evey_cache
-    - evey_cost_guard
-    - evey_council
-    - evey_delegate
-    - evey_delegation_score
-    - evey_digest
-    - evey_email_guard
-    - evey_goals
-    - evey_habits
-    - evey_identity
-    - evey_learner
-    - evey_memory
-    - evey_moltbook
-    - evey_mqtt
-    - evey_news
-    - evey_proactive
-    - evey_rag
-    - evey_reflect
-    - evey_research
-    - evey_sandbox
-    - evey_scheduler
-    - evey_session
-    - evey_status
-    - evey_telegram
-    - evey_telemetry
-    - evey_validate
-    - evey_verification
-    - evey_watchdog
-    - hermes-cli
-    - plugin_obsidian_context_bridge
+    - cost
+    - council
+    - custodian
+    - deskrpg
+    - diff_review
+    - evalroute
+    - handflow
+    - hello_world
+    - hermes-browser-extension
+    - hermes_agent_builder
+    - hermes_genui
+    - hermes_genui_assistant
+    - hermes_genui_ideas
+    - hermes_herald
+    - hermes_plugin_guard
+    - hermes_switchyard
+    - homeassistant
+    - identity
+    - jev
+    - jev-effort-router
+    - lib_docs
+    - local_knowledge
+    - localsend
+    - mobile_device
+    - nerve
+    - office-3d
+    - phone-harness
+    - plan-mode
+    - rescuer
+    - rss-reader
+    - security
     - spotify
-    - terminal
+    - teammates
+    - tinyfish
+    - tool-slimmer
+    - web-search-plus
+    - whiteboard
   discord:
     - a2a
+    - bot_forge
+    - browserclaw
     - chrome_profiles
-    - evey_autonomy
-    - evey_bridge
-    - evey_cache
-    - evey_cost_guard
-    - evey_council
-    - evey_delegate
-    - evey_delegation_score
-    - evey_digest
-    - evey_email_guard
-    - evey_goals
-    - evey_habits
-    - evey_identity
-    - evey_learner
-    - evey_memory
-    - evey_moltbook
-    - evey_mqtt
-    - evey_news
-    - evey_proactive
-    - evey_rag
-    - evey_reflect
-    - evey_research
-    - evey_sandbox
-    - evey_scheduler
-    - evey_session
-    - evey_status
-    - evey_telegram
-    - evey_telemetry
-    - evey_validate
-    - evey_verification
-    - evey_watchdog
-    - hermes-cli
-    - plugin_obsidian_context_bridge
+    - cost
+    - council
+    - custodian
+    - deskrpg
+    - diff_review
+    - evalroute
+    - handflow
+    - hello_world
+    - hermes-browser-extension
+    - hermes_agent_builder
+    - hermes_genui
+    - hermes_genui_assistant
+    - hermes_genui_ideas
+    - hermes_herald
+    - hermes_plugin_guard
+    - hermes_switchyard
+    - homeassistant
+    - identity
+    - jev
+    - jev-effort-router
+    - lib_docs
+    - local_knowledge
+    - localsend
+    - mobile_device
+    - nerve
+    - office-3d
+    - phone-harness
+    - plan-mode
+    - rescuer
+    - rss-reader
+    - security
     - spotify
-    - terminal
+    - teammates
+    - tinyfish
+    - tool-slimmer
+    - web-search-plus
+    - whiteboard
+  acp:
+    - homeassistant
+  webhook:
+    - homeassistant
 known_builtin_toolsets:
   cli:
-    - bfl
     - browser
     - clarify
     - code_execution
     - computer_use
+    - connections
     - context_engine
     - cronjob
     - delegation
     - discord
     - discord_admin
     - file
-    - homeassistant
     - image_gen
+    - kanban
     - memory
     - session_search
     - skills
-    - spotify
     - stt
     - terminal
     - todo
@@ -867,25 +1047,23 @@ known_builtin_toolsets:
     - vision
     - web
     - x_search
-    - yuanbao
   telegram:
-    - bfl
     - browser
     - clarify
     - code_execution
     - computer_use
+    - connections
     - context_engine
     - cronjob
     - delegation
     - discord
     - discord_admin
     - file
-    - homeassistant
     - image_gen
+    - kanban
     - memory
     - session_search
     - skills
-    - spotify
     - stt
     - terminal
     - todo
@@ -895,25 +1073,23 @@ known_builtin_toolsets:
     - vision
     - web
     - x_search
-    - yuanbao
   discord:
-    - bfl
     - browser
     - clarify
     - code_execution
     - computer_use
+    - connections
     - context_engine
     - cronjob
     - delegation
     - discord
     - discord_admin
     - file
-    - homeassistant
     - image_gen
+    - kanban
     - memory
     - session_search
     - skills
-    - spotify
     - stt
     - terminal
     - todo
@@ -923,45 +1099,1264 @@ known_builtin_toolsets:
     - vision
     - web
     - x_search
-    - yuanbao
+computer_use:
+  backend: cua
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+webapp:
+  enabled: true
+  host: 0.0.0.0
+gateway:
+  service_install_choice: install
+  message_timestamps:
+    enabled: true
+  port: 52983
+voice:
+  voice_chat_mode: chained
+onboarding:
+  seen:
+    openclaw_residue_cleanup: true
+    tool_progress_prompt: true
+    busy_input_prompt: true
+    profile_build_offered: true
+  run: false
+api_redact_enabled: true
+approvals:
+  mcp_reload_confirm: false
+auth_disabled_acknowledged: false
+auto_scroll_follow: true
+auto_title_refresh_every: '0'
+auxiliary:
+  compression:
+    model: ''
+    provider: auto
+  free_only: true
+  title_generation:
+    model: ''
+    provider: auto
+  web_extract:
+    model: ''
+    provider: auto
+  prompt_studio:
+    provider: auto
+    model: ''
+  hermes_switchyard_writer:
+    provider: auto
+    model: ''
+  next_prompt:
+    provider: auto
+    model: ''
+  grill_tab:
+    provider: auto
+    model: ''
+  warm_compaction:
+    provider: auto
+    model: ''
+bot_name: Hermes
+chat_activity_display_mode: compact_worklog
+check_for_updates: true
+checkpoints:
+  enabled: false
+composer_control_order: []
+context:
+  engine: snapcompact
+cua-driver:
+  command: D:/hermes-world/hermes-runtime/hermes/tools/cua-driver-0.21.0-win32-x64/cua-driver.exe
+custom_providers:
+  - name: unsloth
+    base_url: http://127.0.0.1:8888/v1
+    key_env: HERMES_CUSTOM_127_0_0_1_8888_5C7EF3E0_API_KEY
+    model: Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q4_K_M
+    models:
+      ollama/shweyon_burmese:latest: {}
+      Qwen3.5-4B-Q4_K_M: {}
+      Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q4_K_M: {}
+      Qwen3.6-35B-A3B-UD-Q4_K_M: {}
+      lmstudio-community/Bonsai-27B-GGUF: {}
+      Andycurrent/Gemma-3-1B-it-GLM-4.7-Flash-Heretic-Uncensored-Thinking_GGUF: {}
+      ollama/guoxuter/ov_intent_analysis_sft:v7_q8: {}
+      ollama/qwen3-embedding:8b: {}
+      ollama/qwen3.5:9b: {}
+      ollama/qwen3-embedding:0.6b: {}
+      HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive: {}
+      HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF: {}
+      Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4_K_M: {}
+      ollama/nomic-embed-text:latest: {}
+      Ornith-1.0-9B-GGUF/ornith-1.0-9b-Q4_K_M: {}
+      gemma-4-12B-it-QAT-GGUF/gemma-4-12B-it-QAT-Q4_0: {}
+      ollama/deepseek-r1:1.5b: {}
+      ollama/gemma4-hermes:latest: {}
+      ollama/gemma4:26b-hermes: {}
+      ollama/gemma4:26b: {}
+      ollama/qwen3-hermes:latest: {}
+      ollama/phi3:mini: {}
+      ollama/alibayram/Qwen3-30B-A3B-Instruct-2507:latest: {}
+      ollama/hermes-cpu:latest: {}
+      ollama/qwen3.5-2b-reasoning-q4:latest: {}
+      ollama/phi4-mini:3.8b: {}
+      ollama/qwen3.5:0.8b: {}
+    models_discovered: true
+dashboard:
+  basic_auth:
+    username: shane
+    password_hash: "scrypt$16384$8$1$mXrwQZ2HWJSikHmpxnPaqg==$Jx5zEOUw6A1otbGrMqbTU1qKSAWSPUy/h5pell4dwxM="
+dashboard_plugins: {}
+default_message_mode: steer
+default_workspace: D:\hermes-world\workspace
+delegation:
+  auto_resume: true
+desktop:
+  ssh_path: C:\Program Files\Git\usr\bin\ssh.exe
+fade_text_effect: false
+fallback_providers:
+  - model: kilo-auto/free
+    provider: kilocode
+font_size: default
+hidden_tabs: []
+hide_composer_attach: false
+hide_composer_bg_badge: false
+hide_composer_context: false
+hide_composer_mic: false
+hide_composer_mobile_config: false
+hide_composer_model: false
+hide_composer_profile: false
+hide_composer_quota_chip: false
+hide_composer_reasoning: false
+hide_composer_saved_prompts: false
+hide_composer_status: false
+hide_composer_toolsets: false
+hide_composer_voice_mode: false
+hide_composer_workspace: false
+hide_composer_yolo: false
+hide_empty_state_suggestions: false
+hooks:
+  post_tool_call:
+    - command: '"C:\Users\shane\AppData\Local\Programs\ai-memory\ai-memory.exe" --data-dir "C:\Users\shane\AppData\Local\ai-memory" hook --event post-tool-use --agent hermes --server-url "http://127.0.0.1:49374"'
+      timeout: 20
+  pre_tool_call:
+    - command: '"C:\Users\shane\AppData\Local\Programs\ai-memory\ai-memory.exe" --data-dir "C:\Users\shane\AppData\Local\ai-memory" hook --event pre-tool-use --agent hermes --server-url "http://127.0.0.1:49374"'
+      timeout: 20
+hooks_auto_accept: true
+ignore_agent_updates: false
+image_gen:
+  model: gpt-image-2-low
+  provider: openai-codex
+in_place: true
+inflight_state_max_json_chars: 1500000
+inflight_state_max_messages: 24
+inflight_state_max_sessions: 8
+inflight_state_max_string_chars: 60000
+inflight_state_max_tool_calls: 48
+jev_router:
+  enabled: true
+language: en
+large_text_paste_as_attachment: true
+local_runtime:
+  backend: cpu
+  detect_ports: []
+  enabled: true
+  models_max: 4
+  port: 0
+  tag: b10679
+moa:
+  aggregator:
+    model: nvidia/nemotron-3.5-super-vl-120b-a12b
+    provider: nvidia
+  degraded_reference_policy: loud
+  enabled: true
+  fanout: user_turn
+  max_tokens: 4096
+  presets:
+    default:
+      aggregator:
+        model: nvidia/nemotron-3.5-super-vl-120b-a12b
+        provider: nvidia
+      degraded_reference_policy: loud
+      fanout: user_turn
+      reference_models:
+        - enabled: true
+          model: nvidia/nemotron-3-ultra-550b-a55b
+          provider: nvidia
+        - enabled: true
+          model: stepfun-ai/step-5-preview
+          provider: nvidia
+        - enabled: true
+          model: google/gemma-4-31b-it
+          provider: nvidia
+  reference_models:
+    - enabled: true
+      model: nvidia/nemotron-3-ultra-550b-a55b
+      provider: nvidia
+    - enabled: true
+      model: stepfun-ai/step-5-preview
+      provider: nvidia
+    - enabled: true
+      model: google/gemma-4-31b-it
+      provider: nvidia
+  save_traces: true
+monitoring:
+  export:
+    otlp:
+      enabled: true
+  gateway_health_export:
+    enabled: true
+network:
+  force_ipv4: true
+new_chat_on_workspace_switch: false
+notifications_enabled: false
+onboarding_completed: true
+pinned_sessions_limit: 3
 platforms:
+  a2a:
+    enabled: true
+  bridge-adapter:
+    enabled: false
+  index:
+    enabled: false
+  telegram:
+    enabled: true
+    home_channel:
+      chat_id: '1599386086'
+      name: Shane Htet
+      platform: telegram
+      user_id: '1599386086'
   webhook:
     enabled: true
-
-# ── Security ──────────────────────────────────────────────────────────
-# Secret redaction is ON by default — strings that look like API keys,
-# tokens, and passwords are masked in tool output, logs, and chat
-# responses before the model or user ever sees them. Set redact_secrets
-# to false to disable (e.g. when developing the redactor itself).
-# tirith pre-exec scanning is enabled by default when the tirith binary
-# is available. Configure via security.tirith_* keys or env vars
-# (TIRITH_ENABLED, TIRITH_BIN, TIRITH_TIMEOUT, TIRITH_FAIL_OPEN).
-#
-# security:
-#   redact_secrets: true
-#   tirith_enabled: true
-#   tirith_path: "tirith"
-#   tirith_timeout: 5
-#   tirith_fail_open: true
-
-# ── Fallback Model ────────────────────────────────────────────────────
-# Automatic provider failover when primary is unavailable.
-# Uncomment and configure to enable. Triggers on rate limits (429),
-# overload (529), service errors (503), or connection failures.
-#
-# Supported providers:
-#   openrouter   (OPENROUTER_API_KEY)  — routes to any model
-#   openai-codex (OAuth — hermes auth) — OpenAI Codex
-#   nous         (OAuth — hermes auth) — Nous Portal
-#   zai          (ZAI_API_KEY)         — Z.AI / GLM
-#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot
-#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)
-#   minimax      (MINIMAX_API_KEY)     — MiniMax
-#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)
-#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)
-#
-# For custom OpenAI-compatible endpoints, add base_url and key_env.
-#
-# fallback_model:
-#   provider: openrouter
-#   model: anthropic/claude-sonnet-4
+  mobile:
+    enabled: true
+  discord:
+    enabled: false
+  push:
+    enabled: false
+project_quick_create_buttons: false
+prompt_caching:
+  cache_ttl: 5m
+providers:
+  custom:
+    request_timeout_seconds: 180
+  lmstudio:
+    base_url: http://192.168.1.2:1234/v1
+    default_model: gemma-4-e4b-uncensored-hauhaucs-aggressive
+    discover_models: true
+    model: gemma-4-e4b-uncensored-hauhaucs-aggressive
+    models:
+      gemma-4-e4b-uncensored-hauhaucs-aggressive: {}
+      qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp: {}
+      text-embedding-nomic-embed-text-v1.5: {}
+    name: lmstudio
+  ollama-launch:
+    api: http://127.0.0.1:11434/v1
+    base_url: http://127.0.0.1:11434/v1
+    default_model: phi4-mini:3.8b
+    discover_models: true
+    model: phi4-mini:3.8b
+    models:
+      alibayram/Qwen3-30B-A3B-Instruct-2507:latest: {}
+      deepseek-r1:1.5b: {}
+      gemma4-hermes:latest: {}
+      gemma4:26b: {}
+      gemma4:26b-hermes: {}
+      gemma4:31b-cloud: {}
+      glm-5.1:cloud: {}
+      hermes-cpu:latest: {}
+      kimi-k2.5:cloud: {}
+      minimax-m2.7:cloud: {}
+      nomic-embed-text:latest: {}
+      phi3:mini: {}
+      phi4-mini:3.8b: {}
+      qwen3-hermes:latest: {}
+      qwen3.5-2b-reasoning-q4:latest: {}
+      qwen3.5:0.8b: {}
+    name: Ollama
+  omniroute:
+    base_url: http://127.0.0.1:20128/v1
+    discover_models: true
+    key_env: HERMES_CUSTOM_OMNIROUTE_API_KEY
+    model: auto/best-free
+    models:
+      aihorde/2DN: {}
+      aihorde/526Mix-Animated: {}
+      aihorde/A-Zovya RPG Inpainting: {}
+      aihorde/AAM XL: {}
+      aihorde/ACertainThing: {}
+      aihorde/AIO Pixel Art: {}
+      aihorde/AMPonyXL: {}
+      aihorde/AbsoluteReality: {}
+      aihorde/Abyss OrangeMix: {}
+      aihorde/AbyssOrangeMix-AfterDark: {}
+      aihorde/AlbedoBase XL (SDXL): {}
+      aihorde/AlbedoBase XL 3.1: {}
+      aihorde/Analog Diffusion: {}
+      aihorde/Analog Madness: {}
+      aihorde/Anima-Turbo-v1.1: {}
+      aihorde/Animagine XL: {}
+      aihorde/Anime Pencil Diffusion: {}
+      aihorde/AnyLoRA: {}
+      aihorde/Anygen: {}
+      aihorde/Anything Diffusion: {}
+      aihorde/Anything Diffusion Inpainting: {}
+      aihorde/Anything v3: {}
+      aihorde/Anything v5: {}
+      aihorde/App Icon Diffusion: {}
+      aihorde/Art Of Mtg: {}
+      aihorde/Aurora: {}
+      aihorde/BB95 Furry Mix: {}
+      aihorde/BB95 Furry Mix v14: {}
+      aihorde/Babes: {}
+      aihorde/BigASP: {}
+      aihorde/Blank Canvas XL: {}
+      aihorde/BlenderMix Pony: {}
+      aihorde/BweshMix: {}
+      aihorde/CamelliaMix 2.5D: {}
+      aihorde/Cetus-Mix: {}
+      aihorde/Cheese Daddys Landscape Mix: {}
+      aihorde/Cheyenne: {}
+      aihorde/Comic-Diffusion: {}
+      aihorde/Counterfeit: {}
+      aihorde/CyberRealistic Pony: {}
+      aihorde/CyriousMix: {}
+      aihorde/Dan Mumford Style: {}
+      aihorde/Deliberate: {}
+      aihorde/Deliberate 3.0: {}
+      aihorde/Deliberate Inpainting: {}
+      aihorde/Double Exposure Diffusion: {}
+      aihorde/DreamLikeSamKuvshinov: {}
+      aihorde/DreamShaper Inpainting: {}
+      aihorde/DreamShaper XL: {}
+      aihorde/Dreamlike Diffusion: {}
+      aihorde/Dreamshaper: {}
+      aihorde/DucHaiten: {}
+      aihorde/DucHaiten Classic Anime: {}
+      aihorde/DucHaiten GameArt (Unreal) Pony: {}
+      aihorde/Dungeons and Diffusion: {}
+      aihorde/Dungeons n Waifus: {}
+      aihorde/Edge Of Realism: {}
+      aihorde/Eimis Anime Diffusion: {}
+      aihorde/Elysium Anime: {}
+      aihorde/Epic Diffusion: {}
+      aihorde/Epic Diffusion Inpainting: {}
+      aihorde/Ether Real Mix: {}
+      aihorde/ExpMix Line: {}
+      aihorde/Experience: {}
+      aihorde/FaeTastic: {}
+      aihorde/Fantasy Card Diffusion: {}
+      aihorde/Flat-2D Animerge: {}
+      aihorde/Fustercluck: {}
+      aihorde/GTA5 Artwork Diffusion: {}
+      aihorde/Galena Redux: {}
+      aihorde/Ghibli Diffusion: {}
+      aihorde/GhostMix: {}
+      aihorde/Grapefruit Hentai: {}
+      aihorde/HASDX: {}
+      aihorde/HRL: {}
+      aihorde/Hassaku XL: {}
+      aihorde/Healy's Anime Blend: {}
+      aihorde/Hentai Diffusion: {}
+      aihorde/Hidden Canvas: {}
+      aihorde/HolyMix ILXL: {}
+      aihorde/ICBINP - I Can't Believe It's Not Photography: {}
+      aihorde/ICBINP XL: {}
+      aihorde/Illuminati Diffusion: {}
+      aihorde/Inkpunk Diffusion: {}
+      aihorde/Jim Eidomode: {}
+      aihorde/Juggernaut XL: {}
+      aihorde/KaynegIllustriousXL: {}
+      aihorde/Lawlas's yiff mix: {}
+      aihorde/Liberty: {}
+      aihorde/Lyriel: {}
+      aihorde/MHXL - Aventis Horizon: {}
+      aihorde/MeinaMix: {}
+      aihorde/Midjourney PaintArt: {}
+      aihorde/Mistoon Anime: {}
+      aihorde/ModernArt Diffusion: {}
+      aihorde/MoonMix Fantasy: {}
+      aihorde/Movie Diffusion: {}
+      aihorde/NEW ERA: {}
+      aihorde/NTR MIX IL-Noob XL: {}
+      aihorde/NatViS: {}
+      aihorde/Neurogen: {}
+      aihorde/NeverEnding Dream: {}
+      aihorde/Nova Anime XL: {}
+      aihorde/Nova Flat XL: {}
+      aihorde/Nova Furry Pony: {}
+      aihorde/Nova Furry XL: {}
+      aihorde/PPP: {}
+      aihorde/Pastel Mix: {}
+      aihorde/Perfect World: {}
+      aihorde/PerfectDeliberate: {}
+      aihorde/Photon: {}
+      aihorde/Pixel Illustrious: {}
+      aihorde/Poison: {}
+      aihorde/Pony Diffusion XL: {}
+      aihorde/Pony Realism: {}
+      aihorde/Prefect Pony: {}
+      aihorde/Pretty 2.5D: {}
+      aihorde/Project Unreal Engine 5: {}
+      aihorde/Quiet Goodnight XL: {}
+      aihorde/RPG: {}
+      aihorde/Rag Illustrious Mix: {}
+      aihorde/Real Dos Mix: {}
+      aihorde/RealBiter: {}
+      aihorde/Realism Engine: {}
+      aihorde/Realistic Vision: {}
+      aihorde/Realistic Vision Inpainting: {}
+      aihorde/Reliberate: {}
+      aihorde/Rev Animated: {}
+      aihorde/Ri-Mix: {}
+      aihorde/SD-Silicon: {}
+      aihorde/SDXL 1.0: {}
+      aihorde/Sci-Fi Diffusion: {}
+      aihorde/Something: {}
+      aihorde/SwamPonyXL: {}
+      aihorde/TUNIX Pony: {}
+      aihorde/ToonYou: {}
+      aihorde/URPM: {}
+      aihorde/Uhmami: {}
+      aihorde/Unstable Diffusers XL: {}
+      aihorde/Unstable Ink Dream: {}
+      aihorde/Vector Art: {}
+      aihorde/WAI-ANI-NSFW-PONYXL: {}
+      aihorde/WAI-CUTE Pony: {}
+      aihorde/WAI-NSFW-illustrious-SDXL: {}
+      aihorde/Western Animation Diffusion: {}
+      aihorde/White Pony Diffusion 4: {}
+      aihorde/Woop-Woop Photo: {}
+      aihorde/Yiffy: {}
+      aihorde/ZavyChromaXL: {}
+      aihorde/Zeipher Female Model: {}
+      aihorde/iCoMix: {}
+      aihorde/iCoMix Inpainting: {}
+      aihorde/majicMIX realistic: {}
+      aihorde/noobEvo: {}
+      aihorde/noob_v_pencil XL: {}
+      aihorde/stable_diffusion: {}
+      aihorde/stable_diffusion_2.1: {}
+      aihorde/stable_diffusion_inpainting: {}
+      aihorde/waifu_diffusion: {}
+      aug/fable-5: {}
+      aug/gemini-3.1-pro-preview: {}
+      aug/glm-5.2: {}
+      aug/gpt5: {}
+      aug/gpt5.1: {}
+      aug/gpt5.2: {}
+      aug/gpt5.4: {}
+      aug/gpt5.4-mini: {}
+      aug/gpt5.5: {}
+      aug/gpt5.6-luna: {}
+      aug/gpt5.6-sol: {}
+      aug/gpt5.6-terra: {}
+      aug/haiku4.5: {}
+      aug/kimi-k2.6: {}
+      aug/kimi-k2.7: {}
+      aug/opus4.5: {}
+      aug/opus4.6: {}
+      aug/opus4.6-500k: {}
+      aug/opus4.7: {}
+      aug/opus4.7-500k: {}
+      aug/opus4.8: {}
+      aug/prism-a: {}
+      aug/prism-b: {}
+      aug/sonnet4.5: {}
+      aug/sonnet4.6: {}
+      aug/sonnet4.6-500k: {}
+      aug/sonnet5-500k: {}
+      aug/sonnet5-high: {}
+      auto/best-chaos: {}
+      auto/best-chat: {}
+      auto/best-coding: {}
+      auto/best-coding-fast: {}
+      auto/best-fast: {}
+      auto/best-free: {}
+      auto/best-reasoning: {}
+      auto/best-vision: {}
+      auto/chaos: {}
+      auto/chat: {}
+      auto/cheap: {}
+      auto/claude-haiku: {}
+      auto/claude-opus: {}
+      auto/claude-sonnet: {}
+      auto/coding: {}
+      auto/coding:cheap: {}
+      auto/coding:fast: {}
+      auto/coding:free: {}
+      auto/coding:pro: {}
+      auto/coding:reliable: {}
+      auto/deepseek: {}
+      auto/fast: {}
+      auto/gemini: {}
+      auto/gemma: {}
+      auto/glm: {}
+      auto/gpt: {}
+      auto/kimi: {}
+      auto/llama: {}
+      auto/mimo: {}
+      auto/minimax: {}
+      auto/multimodal: {}
+      auto/offline: {}
+      auto/pro-chat: {}
+      auto/pro-coding: {}
+      auto/pro-fast: {}
+      auto/pro-reasoning: {}
+      auto/pro-vision: {}
+      auto/qwen: {}
+      auto/reasoning: {}
+      auto/reasoning:pro: {}
+      auto/smart: {}
+      auto/subscription: {}
+      auto/thrifty: {}
+      auto/vision: {}
+      auto/zai: {}
+      cfp/aisingapore/gemma-sea-lion-v4-27b-it: {}
+      cfp/deepseek-ai/deepseek-r1-distill-qwen-32b: {}
+      cfp/deepseek-ai/deepseek-v4-flash-0731: {}
+      cfp/deepseek-ai/deepseek-v4-pro-0813: {}
+      cfp/google/gemma-4-26b-a4b-it: {}
+      cfp/ibm-granite/granite-4.0-h-micro: {}
+      cfp/meta-llama/llama-3.3-70b-instruct-fp8-fast: {}
+      cfp/meta/llama-3.1-8b-instruct-fp8: {}
+      cfp/meta/llama-4-scout-17b-16e-instruct: {}
+      cfp/mistralai/mistral-small-3.1-24b-instruct: {}
+      cfp/moonshotai/kimi-k2.6: {}
+      cfp/moonshotai/kimi-k2.7-code: {}
+      cfp/nvidia/nemotron-3-120b-a12b: {}
+      cfp/openai/gpt-oss-120b: {}
+      cfp/openai/gpt-oss-20b: {}
+      cfp/qwen/qwen2.5-coder-32b-instruct: {}
+      cfp/qwen/qwen3-30b-a3b-fp8: {}
+      cfp/qwen/qwq-32b: {}
+      cfp/zai-org/glm-4.7-flash: {}
+      cfp/zai-org/glm-5.2: {}
+      cl/anthropic/claude-opus-4.8: {}
+      cl/anthropic/claude-opus-4.8-high: {}
+      cl/anthropic/claude-opus-4.8-low: {}
+      cl/anthropic/claude-opus-4.8-max: {}
+      cl/anthropic/claude-opus-4.8-medium: {}
+      cl/anthropic/claude-opus-4.8-xhigh: {}
+      cl/deepseek/deepseek-v4-flash: {}
+      cl/google/gemma-4-31b-it:free: {}
+      cl/minimax/minimax-m3: {}
+      cl/moonshotai/kimi-k3: {}
+      cl/nvidia/nemotron-3-ultra-550b-a55b:free: {}
+      cl/openai/gpt-5.6-sol: {}
+      cl/openrouter/free: {}
+      cl/poolside/laguna-m.1:free: {}
+      cl/stepfun/step-3.7-flash: {}
+      cl/tencent/hy3:free: {}
+      cl/x-ai/grok-4.5: {}
+      cl/z-ai/glm-5.2: {}
+      cline/anthropic/claude-opus-4.8: {}
+      cline/anthropic/claude-opus-4.8-high: {}
+      cline/anthropic/claude-opus-4.8-low: {}
+      cline/anthropic/claude-opus-4.8-max: {}
+      cline/anthropic/claude-opus-4.8-medium: {}
+      cline/anthropic/claude-opus-4.8-xhigh: {}
+      cline/deepseek/deepseek-v4-flash: {}
+      cline/google/gemma-4-31b-it:free: {}
+      cline/minimax/minimax-m3: {}
+      cline/moonshotai/kimi-k3: {}
+      cline/nvidia/nemotron-3-ultra-550b-a55b:free: {}
+      cline/openai/gpt-5.6-sol: {}
+      cline/openrouter/free: {}
+      cline/poolside/laguna-m.1:free: {}
+      cline/stepfun/step-3.7-flash: {}
+      cline/tencent/hy3:free: {}
+      cline/x-ai/grok-4.5: {}
+      cline/z-ai/glm-5.2: {}
+      codex-auto-review: {}
+      codex/codex-auto-review: {}
+      codex/gpt-5.3-codex-spark: {}
+      codex/gpt-5.5: {}
+      codex/gpt-5.5-high: {}
+      codex/gpt-5.5-low: {}
+      codex/gpt-5.5-medium: {}
+      codex/gpt-5.5-xhigh: {}
+      codex/gpt-5.6-luna: {}
+      codex/gpt-5.6-luna-high: {}
+      codex/gpt-5.6-luna-image: {}
+      codex/gpt-5.6-luna-low: {}
+      codex/gpt-5.6-luna-max: {}
+      codex/gpt-5.6-luna-medium: {}
+      codex/gpt-5.6-luna-xhigh: {}
+      codex/gpt-5.6-sol: {}
+      codex/gpt-5.6-sol-high: {}
+      codex/gpt-5.6-sol-image: {}
+      codex/gpt-5.6-sol-low: {}
+      codex/gpt-5.6-sol-max: {}
+      codex/gpt-5.6-sol-medium: {}
+      codex/gpt-5.6-sol-ultra: {}
+      codex/gpt-5.6-sol-xhigh: {}
+      codex/gpt-5.6-terra: {}
+      codex/gpt-5.6-terra-high: {}
+      codex/gpt-5.6-terra-image: {}
+      codex/gpt-5.6-terra-low: {}
+      codex/gpt-5.6-terra-max: {}
+      codex/gpt-5.6-terra-medium: {}
+      codex/gpt-5.6-terra-ultra: {}
+      codex/gpt-5.6-terra-xhigh: {}
+      codex/gpt-6-astra: {}
+      codex/gpt-6-astra-high: {}
+      codex/gpt-6-astra-low: {}
+      codex/gpt-6-astra-max: {}
+      codex/gpt-6-astra-medium: {}
+      codex/gpt-6-astra-ultra: {}
+      codex/gpt-6-astra-xhigh: {}
+      codex/gpt-6-luna: {}
+      codex/gpt-6-luna-high: {}
+      codex/gpt-6-luna-low: {}
+      codex/gpt-6-luna-max: {}
+      codex/gpt-6-luna-medium: {}
+      codex/gpt-6-luna-xhigh: {}
+      codex/gpt-6-sol: {}
+      codex/gpt-6-sol-high: {}
+      codex/gpt-6-sol-low: {}
+      codex/gpt-6-sol-max: {}
+      codex/gpt-6-sol-medium: {}
+      codex/gpt-6-sol-ultra: {}
+      codex/gpt-6-sol-xhigh: {}
+      cx/codex-auto-review: {}
+      cx/gpt-5.3-codex-spark: {}
+      cx/gpt-5.5: {}
+      cx/gpt-5.5-high: {}
+      cx/gpt-5.5-low: {}
+      cx/gpt-5.5-medium: {}
+      cx/gpt-5.5-xhigh: {}
+      cx/gpt-5.6-luna: {}
+      cx/gpt-5.6-luna-high: {}
+      cx/gpt-5.6-luna-low: {}
+      cx/gpt-5.6-luna-max: {}
+      cx/gpt-5.6-luna-medium: {}
+      cx/gpt-5.6-luna-xhigh: {}
+      cx/gpt-5.6-sol: {}
+      cx/gpt-5.6-sol-high: {}
+      cx/gpt-5.6-sol-low: {}
+      cx/gpt-5.6-sol-max: {}
+      cx/gpt-5.6-sol-medium: {}
+      cx/gpt-5.6-sol-ultra: {}
+      cx/gpt-5.6-sol-xhigh: {}
+      cx/gpt-5.6-terra: {}
+      cx/gpt-5.6-terra-high: {}
+      cx/gpt-5.6-terra-low: {}
+      cx/gpt-5.6-terra-max: {}
+      cx/gpt-5.6-terra-medium: {}
+      cx/gpt-5.6-terra-ultra: {}
+      cx/gpt-5.6-terra-xhigh: {}
+      cx/gpt-6-astra: {}
+      cx/gpt-6-astra-high: {}
+      cx/gpt-6-astra-low: {}
+      cx/gpt-6-astra-max: {}
+      cx/gpt-6-astra-medium: {}
+      cx/gpt-6-astra-ultra: {}
+      cx/gpt-6-astra-xhigh: {}
+      cx/gpt-6-luna: {}
+      cx/gpt-6-luna-high: {}
+      cx/gpt-6-luna-low: {}
+      cx/gpt-6-luna-max: {}
+      cx/gpt-6-luna-medium: {}
+      cx/gpt-6-luna-xhigh: {}
+      cx/gpt-6-sol: {}
+      cx/gpt-6-sol-high: {}
+      cx/gpt-6-sol-low: {}
+      cx/gpt-6-sol-max: {}
+      cx/gpt-6-sol-medium: {}
+      cx/gpt-6-sol-ultra: {}
+      cx/gpt-6-sol-xhigh: {}
+      cxa/gpt-5.5: {}
+      cxa/gpt-5.5-high: {}
+      cxa/gpt-5.5-low: {}
+      cxa/gpt-5.5-medium: {}
+      cxa/gpt-5.5-xhigh: {}
+      cxa/gpt-5.6-luna: {}
+      cxa/gpt-5.6-luna-high: {}
+      cxa/gpt-5.6-luna-low: {}
+      cxa/gpt-5.6-luna-max: {}
+      cxa/gpt-5.6-luna-medium: {}
+      cxa/gpt-5.6-luna-xhigh: {}
+      cxa/gpt-5.6-sol: {}
+      cxa/gpt-5.6-sol-high: {}
+      cxa/gpt-5.6-sol-low: {}
+      cxa/gpt-5.6-sol-max: {}
+      cxa/gpt-5.6-sol-medium: {}
+      cxa/gpt-5.6-sol-ultra: {}
+      cxa/gpt-5.6-sol-xhigh: {}
+      cxa/gpt-5.6-terra: {}
+      cxa/gpt-5.6-terra-high: {}
+      cxa/gpt-5.6-terra-low: {}
+      cxa/gpt-5.6-terra-max: {}
+      cxa/gpt-5.6-terra-medium: {}
+      cxa/gpt-5.6-terra-ultra: {}
+      cxa/gpt-5.6-terra-xhigh: {}
+      cxa/gpt-6-astra: {}
+      cxa/gpt-6-astra-high: {}
+      cxa/gpt-6-astra-low: {}
+      cxa/gpt-6-astra-max: {}
+      cxa/gpt-6-astra-medium: {}
+      cxa/gpt-6-astra-ultra: {}
+      cxa/gpt-6-astra-xhigh: {}
+      cxa/gpt-6-luna: {}
+      cxa/gpt-6-luna-high: {}
+      cxa/gpt-6-luna-low: {}
+      cxa/gpt-6-luna-max: {}
+      cxa/gpt-6-luna-medium: {}
+      cxa/gpt-6-luna-xhigh: {}
+      cxa/gpt-6-sol: {}
+      cxa/gpt-6-sol-high: {}
+      cxa/gpt-6-sol-low: {}
+      cxa/gpt-6-sol-max: {}
+      cxa/gpt-6-sol-medium: {}
+      cxa/gpt-6-sol-ultra: {}
+      cxa/gpt-6-sol-xhigh: {}
+      ddgw/claude-haiku-4-5: {}
+      ddgw/gpt-5.4-mini: {}
+      ddgw/gpt-5.6-luna: {}
+      ddgw/mistral-small-2603: {}
+      ddgw/tinfoil/gemma4-31b: {}
+      ddgw/tinfoil/gpt-oss-120b: {}
+      dva/MODEL_PRIVATE_11: {}
+      dva/adaptive: {}
+      dva/claude-fable-5-1-high: {}
+      dva/claude-fable-5-1-low: {}
+      dva/claude-fable-5-1-max: {}
+      dva/claude-fable-5-1-medium: {}
+      dva/claude-fable-5-1-xhigh: {}
+      dva/claude-opus-4-8-high: {}
+      dva/claude-opus-4-8-high-fast: {}
+      dva/claude-opus-4-8-low: {}
+      dva/claude-opus-4-8-low-fast: {}
+      dva/claude-opus-4-8-max: {}
+      dva/claude-opus-4-8-max-fast: {}
+      dva/claude-opus-4-8-medium: {}
+      dva/claude-opus-4-8-medium-fast: {}
+      dva/claude-opus-4-8-xhigh: {}
+      dva/claude-opus-4-8-xhigh-fast: {}
+      dva/claude-opus-5-high: {}
+      dva/claude-opus-5-high-fast: {}
+      dva/claude-opus-5-low: {}
+      dva/claude-opus-5-low-fast: {}
+      dva/claude-opus-5-max: {}
+      dva/claude-opus-5-max-fast: {}
+      dva/claude-opus-5-medium: {}
+      dva/claude-opus-5-medium-fast: {}
+      dva/claude-opus-5-xhigh: {}
+      dva/claude-opus-5-xhigh-fast: {}
+      dva/claude-sonnet-4-6: {}
+      dva/claude-sonnet-4-6-1m: {}
+      dva/claude-sonnet-4-6-thinking: {}
+      dva/claude-sonnet-4-6-thinking-1m: {}
+      dva/claude-sonnet-5-high: {}
+      dva/claude-sonnet-5-low: {}
+      dva/claude-sonnet-5-max: {}
+      dva/claude-sonnet-5-medium: {}
+      dva/claude-sonnet-5-xhigh: {}
+      dva/deepseek-v4-flash-high: {}
+      dva/deepseek-v4-flash-low: {}
+      dva/deepseek-v4-flash-max: {}
+      dva/deepseek-v4-pro-high: {}
+      dva/deepseek-v4-pro-low: {}
+      dva/deepseek-v4-pro-max: {}
+      dva/gemini-3-1-pro-high: {}
+      dva/gemini-3-1-pro-low: {}
+      dva/gemini-3-7-flash-high: {}
+      dva/gemini-3-7-flash-low: {}
+      dva/gemini-3-7-flash-medium: {}
+      dva/glm-5-3-flash-high: {}
+      dva/glm-5-3-flash-low: {}
+      dva/glm-5-3-flash-max: {}
+      dva/glm-5-3-high: {}
+      dva/glm-5-3-low: {}
+      dva/glm-5-3-max: {}
+      dva/gpt-5-6-luna-high: {}
+      dva/gpt-5-6-luna-high-priority: {}
+      dva/gpt-5-6-luna-low: {}
+      dva/gpt-5-6-luna-low-priority: {}
+      dva/gpt-5-6-luna-max: {}
+      dva/gpt-5-6-luna-max-priority: {}
+      dva/gpt-5-6-luna-medium: {}
+      dva/gpt-5-6-luna-medium-priority: {}
+      dva/gpt-5-6-luna-none: {}
+      dva/gpt-5-6-luna-none-priority: {}
+      dva/gpt-5-6-luna-xhigh: {}
+      dva/gpt-5-6-luna-xhigh-priority: {}
+      dva/gpt-5-6-sol-high: {}
+      dva/gpt-5-6-sol-high-priority: {}
+      dva/gpt-5-6-sol-low: {}
+      dva/gpt-5-6-sol-low-priority: {}
+      dva/gpt-5-6-sol-max: {}
+      dva/gpt-5-6-sol-max-priority: {}
+      dva/gpt-5-6-sol-medium: {}
+      dva/gpt-5-6-sol-medium-priority: {}
+      dva/gpt-5-6-sol-none: {}
+      dva/gpt-5-6-sol-none-priority: {}
+      dva/gpt-5-6-sol-xhigh: {}
+      dva/gpt-5-6-sol-xhigh-priority: {}
+      dva/gpt-5-6-terra-high: {}
+      dva/gpt-5-6-terra-high-priority: {}
+      dva/gpt-5-6-terra-low: {}
+      dva/gpt-5-6-terra-low-priority: {}
+      dva/gpt-5-6-terra-max: {}
+      dva/gpt-5-6-terra-max-priority: {}
+      dva/gpt-5-6-terra-medium: {}
+      dva/gpt-5-6-terra-medium-priority: {}
+      dva/gpt-5-6-terra-none: {}
+      dva/gpt-5-6-terra-none-priority: {}
+      dva/gpt-5-6-terra-xhigh: {}
+      dva/gpt-5-6-terra-xhigh-priority: {}
+      dva/grok-4-6-high: {}
+      dva/grok-4-6-low: {}
+      dva/grok-4-6-medium: {}
+      dva/grok-4-6-xhigh: {}
+      dva/inkling-high: {}
+      dva/inkling-low: {}
+      dva/inkling-max: {}
+      dva/inkling-medium: {}
+      dva/inkling-none: {}
+      dva/inkling-xhigh: {}
+      dva/kimi-k2-7: {}
+      dva/kimi-k3-high: {}
+      dva/kimi-k3-low: {}
+      dva/kimi-k3-max: {}
+      dva/nemotron-3-ultra-high: {}
+      dva/nemotron-3-ultra-medium: {}
+      dva/nemotron-3-ultra-none: {}
+      dva/swe-1-7: {}
+      dva/swe-1-7-lightning: {}
+      dva/swe-1-7-lightning-medium: {}
+      dva/swe-1-7-medium: {}
+      gpt-5.3-codex-spark: {}
+      gpt-5.5: {}
+      gpt-5.5-high: {}
+      gpt-5.5-low: {}
+      gpt-5.5-medium: {}
+      gpt-5.5-xhigh: {}
+      gpt-5.6-luna: {}
+      gpt-5.6-luna-high: {}
+      gpt-5.6-luna-low: {}
+      gpt-5.6-luna-max: {}
+      gpt-5.6-luna-medium: {}
+      gpt-5.6-luna-xhigh: {}
+      gpt-5.6-sol: {}
+      gpt-5.6-sol-high: {}
+      gpt-5.6-sol-low: {}
+      gpt-5.6-sol-max: {}
+      gpt-5.6-sol-medium: {}
+      gpt-5.6-sol-ultra: {}
+      gpt-5.6-sol-xhigh: {}
+      gpt-5.6-terra: {}
+      gpt-5.6-terra-high: {}
+      gpt-5.6-terra-low: {}
+      gpt-5.6-terra-max: {}
+      gpt-5.6-terra-medium: {}
+      gpt-5.6-terra-ultra: {}
+      gpt-5.6-terra-xhigh: {}
+      gpt-6-astra: {}
+      gpt-6-astra-high: {}
+      gpt-6-astra-low: {}
+      gpt-6-astra-max: {}
+      gpt-6-astra-medium: {}
+      gpt-6-astra-ultra: {}
+      gpt-6-astra-xhigh: {}
+      kc/anthropic/claude-haiku-4.5: {}
+      kc/anthropic/claude-haiku-4.5-high: {}
+      kc/anthropic/claude-haiku-4.5-low: {}
+      kc/anthropic/claude-haiku-4.5-medium: {}
+      kc/anthropic/claude-opus-5: {}
+      kc/anthropic/claude-opus-5-high: {}
+      kc/anthropic/claude-opus-5-low: {}
+      kc/anthropic/claude-opus-5-medium: {}
+      kc/anthropic/claude-opus-5-xhigh: {}
+      kc/anthropic/claude-sonnet-5: {}
+      kc/anthropic/claude-sonnet-5-high: {}
+      kc/anthropic/claude-sonnet-5-low: {}
+      kc/anthropic/claude-sonnet-5-medium: {}
+      kc/anthropic/claude-sonnet-5-xhigh: {}
+      kc/deepseek/deepseek-v4-flash-0731: {}
+      kc/deepseek/deepseek-v4-pro-0813: {}
+      kc/google/gemini-3.1-pro-preview: {}
+      kc/google/gemini-3.5-flash-lite: {}
+      kc/google/gemini-3.7-flash: {}
+      kc/moonshotai/kimi-k3: {}
+      kc/openai/gpt-5.6-luna: {}
+      kc/openai/gpt-5.6-sol: {}
+      kc/openai/gpt-5.6-terra: {}
+      kc/openrouter/free: {}
+      kc/qwen/qwen3.7-plus: {}
+      kc/qwen/qwen3.8-max: {}
+      kilocode/anthropic/claude-haiku-4.5: {}
+      kilocode/anthropic/claude-haiku-4.5-high: {}
+      kilocode/anthropic/claude-haiku-4.5-low: {}
+      kilocode/anthropic/claude-haiku-4.5-medium: {}
+      kilocode/anthropic/claude-opus-5: {}
+      kilocode/anthropic/claude-opus-5-high: {}
+      kilocode/anthropic/claude-opus-5-low: {}
+      kilocode/anthropic/claude-opus-5-medium: {}
+      kilocode/anthropic/claude-opus-5-xhigh: {}
+      kilocode/anthropic/claude-sonnet-5: {}
+      kilocode/anthropic/claude-sonnet-5-high: {}
+      kilocode/anthropic/claude-sonnet-5-low: {}
+      kilocode/anthropic/claude-sonnet-5-medium: {}
+      kilocode/anthropic/claude-sonnet-5-xhigh: {}
+      kilocode/deepseek/deepseek-v4-flash-0731: {}
+      kilocode/deepseek/deepseek-v4-pro-0813: {}
+      kilocode/google/gemini-3.1-pro-preview: {}
+      kilocode/google/gemini-3.5-flash-lite: {}
+      kilocode/google/gemini-3.7-flash: {}
+      kilocode/moonshotai/kimi-k3: {}
+      kilocode/openai/gpt-5.6-luna: {}
+      kilocode/openai/gpt-5.6-sol: {}
+      kilocode/openai/gpt-5.6-terra: {}
+      kilocode/openrouter/free: {}
+      kilocode/qwen/qwen3.7-plus: {}
+      kilocode/qwen/qwen3.8-max: {}
+      no-think/cl/anthropic/claude-opus-4.8: {}
+      no-think/cl/anthropic/claude-opus-4.8-high: {}
+      no-think/cl/anthropic/claude-opus-4.8-low: {}
+      no-think/cl/anthropic/claude-opus-4.8-max: {}
+      no-think/cl/anthropic/claude-opus-4.8-medium: {}
+      no-think/cl/anthropic/claude-opus-4.8-xhigh: {}
+      no-think/cline/anthropic/claude-opus-4.8: {}
+      no-think/cline/anthropic/claude-opus-4.8-high: {}
+      no-think/cline/anthropic/claude-opus-4.8-low: {}
+      no-think/cline/anthropic/claude-opus-4.8-max: {}
+      no-think/cline/anthropic/claude-opus-4.8-medium: {}
+      no-think/cline/anthropic/claude-opus-4.8-xhigh: {}
+      no-think/dva/claude-opus-4-8-high-fast: {}
+      no-think/dva/claude-opus-4-8-low-fast: {}
+      no-think/dva/claude-opus-4-8-max: {}
+      no-think/dva/claude-opus-4-8-max-fast: {}
+      no-think/dva/claude-opus-4-8-medium-fast: {}
+      no-think/dva/claude-opus-4-8-xhigh-fast: {}
+      no-think/dva/claude-opus-5-high-fast: {}
+      no-think/dva/claude-opus-5-low-fast: {}
+      no-think/dva/claude-opus-5-max: {}
+      no-think/dva/claude-opus-5-max-fast: {}
+      no-think/dva/claude-opus-5-medium-fast: {}
+      no-think/dva/claude-opus-5-xhigh-fast: {}
+      no-think/dva/claude-sonnet-4-6: {}
+      no-think/dva/claude-sonnet-4-6-1m: {}
+      no-think/dva/claude-sonnet-4-6-thinking: {}
+      no-think/dva/claude-sonnet-4-6-thinking-1m: {}
+      no-think/dva/claude-sonnet-5-max: {}
+      no-think/kc/anthropic/claude-haiku-4.5: {}
+      no-think/kc/anthropic/claude-opus-5: {}
+      no-think/kc/anthropic/claude-sonnet-5: {}
+      no-think/kilocode/anthropic/claude-haiku-4.5: {}
+      no-think/kilocode/anthropic/claude-opus-5: {}
+      no-think/kilocode/anthropic/claude-sonnet-5: {}
+      oc/big-pickle: {}
+      oc/deepseek-v4-flash-free: {}
+      oc/hy3-free: {}
+      oc/mimo-v2.5-free: {}
+      oc/muse-spark-1.2: {}
+      oc/muse-spark-1.2-contributor-free: {}
+      oc/muse-spark-1.3: {}
+      oc/muse-spark-1.3-contributor-free: {}
+      oc/nemotron-3-ultra-free: {}
+      oc/north-mini-code-free: {}
+      unc/Lorbus/Qwen3.6-27B-int4-AutoRound: {}
+      veo-free/seedance: {}
+      veo-free/veo: {}
+      veoaifree-web/seedance: {}
+      veoaifree-web/veo: {}
+      zc/glm-4.5: {}
+      zc/glm-4.5-air: {}
+      zc/glm-4.5v: {}
+      zc/glm-4.6: {}
+      zc/glm-4.6v: {}
+      zc/glm-4.7: {}
+      zc/glm-4.7-flash: {}
+      zc/glm-5: {}
+      zc/glm-5-turbo: {}
+      zc/glm-5.1: {}
+      zc/glm-5.2: {}
+      zc/glm-5.3: {}
+      zc/glm-5.3-flash: {}
+      zc/glm-5.3-max: {}
+    name: omniroute
+  tokenharbor:
+    name: Tokenharbor.ai
+    base_url: https://tokenharbor.ai/v1
+    key_env: HERMES_CUSTOM_TOKENHARBOR_AI_API_KEY
+    model: deepseek-v4.1-flash:free
+    models:
+      claude-fable-5: {}
+      claude-fable-5.1: {}
+      claude-haiku-5.5: {}
+      claude-opus-4.8: {}
+      claude-opus-5: {}
+      claude-opus-5-fast: {}
+      claude-opus-5.5: {}
+      claude-opus-5.5-fast: {}
+      claude-sonnet-4.6: {}
+      claude-sonnet-5: {}
+      claude-sonnet-5.5: {}
+      deepseek-r1-0528: {}
+      deepseek-v3.2: {}
+      deepseek-v4-flash: {}
+      deepseek-v4-flash:free: {}
+      deepseek-v4-pro: {}
+      deepseek-v4.1-flash: {}
+      deepseek-v4.1-flash-1017: {}
+      deepseek-v4.1-flash-1017-fast: {}
+      deepseek-v4.1-flash:free: {}
+      gemini-3.6-flash: {}
+      gemini-3.7-flash: {}
+      gemini-3.8-flash: {}
+      gemini-4-argon: {}
+      glm-5.1: {}
+      glm-5.2: {}
+      glm-5.3: {}
+      glm-5.3-fast: {}
+      glm-5.3-flash: {}
+      glm-5.3-flashx: {}
+      gpt-5.6-luna: {}
+      gpt-5.6-luna-fast: {}
+      gpt-5.6-sol: {}
+      gpt-5.6-sol-fast: {}
+      gpt-5.6-terra: {}
+      gpt-5.6-terra-fast: {}
+      gpt-6-astra: {}
+      gpt-6-astra-fast: {}
+      gpt-6-luna: {}
+      gpt-6-luna-fast: {}
+      gpt-6-sol: {}
+      gpt-6-sol-fast: {}
+      gpt-6.1-sol: {}
+      gpt-6.1-sol-fast: {}
+      gpt-6.1-terra: {}
+      gpt-6.1-terra-fast: {}
+      grok-4.5: {}
+      grok-4.6: {}
+      grok-4.7: {}
+      kimi-k2.6: {}
+      kimi-k3: {}
+      kimi-k3-fast: {}
+      kimi-k3.1-pro: {}
+      ling-3.1-flash: {}
+      mimo-v2.5: {}
+      mimo-v2.5-pro: {}
+      mimo-v2.5:free: {}
+      mimo-v2.6-flash: {}
+      mimo-v2.6-flash:free: {}
+      mimo-v2.6-pro: {}
+      minimax-m3.1-flash: {}
+      mistral-large-2512: {}
+      mistral-large-4: {}
+      muse-spark-1-3: {}
+      muse-spark-1.1: {}
+      muse-spark-1.2: {}
+      muse-wonder-1.0: {}
+      qwen3.5-27b: {}
+      qwen3.6-27b: {}
+      qwen3.6-flash: {}
+      qwen3.7-flash: {}
+      qwen3.7-max: {}
+      qwen3.8-27b: {}
+      qwen3.8-flash: {}
+      qwen3.8-max: {}
+      glm-5.3-flashx-legal: {}
+      ling-3.1-flash-1019: {}
+      deepseek-v4.1-flash-1017-ultrafast: {}
+      muse-ember: {}
+    models_discovered: true
+    discover_models: true
+  our-free-model:
+    name: our free model
+    base_url: http://127.0.0.1:18899/v1
+    model: deepseek-v4.1-flash-free
+    discover_models: true
+    models:
+      big-pickle: {}
+      mimo-v2.6-flash-free: {}
+      deepseek-v4.1-flash-free: {}
+      iceman-free: {}
+      nemotron-3.5-super-vl-free: {}
+      jev-1.13-free: {}
+      nemotron-3.5-lightning-free: {}
+      hy4-flash-free: {}
+      seaglass-alpha-free: {}
+      subq-savant-1.4-free: {}
+      muse-ember-1.1-free: {}
+      flint-v1.1-free: {}
+      kilo-auto/free: {}
+      nvidia/nemotron-3.5-super-vl:free: {}
+      stealth/glyph-cluster: {}
+      nvidia/nemotron-3.5-lightning:free: {}
+      nvidia/nemotron-3-ultra-550b-a55b:free: {}
+      nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free: {}
+      openrouter/free: {}
+      combo:recommended-free: {}
+    key_env: HERMES_PROVIDER_OUR_FREE_MODEL_267262DD_API_KEY
+  aimlapi-cli-run:
+    name: "AI/ML API (aimlapi CLI, last launch)"
+    api: "https://api.aimlapi.com/v1"
+    transport: chat_completions
+    key_cmd: "\"D:\\npm-cache\\_npx\\9f04b69612ec5f02\\node_modules\\@ai-ml.api\\cli-win32-x64\\bin\\aimlapi.exe\" key print"
+    default_model: anthropic/claude-sonnet-5.5
+    discover_models: false
+    models:
+      anthropic/claude-sonnet-5.5:
+        context_length: 1000000
+        supports_vision: true
+      anthropic/claude-opus-5.5:
+        context_length: 1000000
+        supports_vision: true
+      anthropic/claude-opus-5:
+        context_length: 1000000
+        supports_vision: true
+      anthropic/claude-sonnet-5:
+        context_length: 1000000
+        supports_vision: true
+      anthropic/claude-haiku-5.5:
+        context_length: 1000000
+        supports_vision: true
+      anthropic/claude-haiku-4.5:
+        context_length: 200000
+        supports_vision: true
+      openai/gpt-6.1-sol:
+        context_length: 1050000
+        supports_vision: true
+      openai/gpt-5.6-sol:
+        context_length: 1050000
+        supports_vision: true
+      openai/gpt-5.6-terra:
+        context_length: 1050000
+        supports_vision: true
+      openai/gpt-6-astra:
+        context_length: 1050000
+        supports_vision: true
+      x-ai/grok-4-3:
+        context_length: 1000000
+        supports_vision: true
+    extra_headers:
+      X-AIMLAPI-Partner-ID: part_3mfGGv94qXnZ7cBhqtmPDF4P
+      X-AIMLAPI-Client: aimlapi-cli/0.5.0 hermes/unknown
+reconnect_attention_after: 7200
+render_user_markdown: false
+rtl: false
+send_key: enter
+session_endless_scroll: false
+session_jump_buttons: false
+session_reset:
+  at_hour: 4
+  idle_minutes: 1440
+  mode: none
+sessions:
+  auto_archive: true
+  auto_prune: true
+  write_json_snapshots: true
+show_busy_placeholder_hint: false
+show_claude_code_sessions: true
+show_cli_sessions: true
+show_conversation_outline: false
+show_cron_sessions: false
+show_previous_messaging_sessions: false
+show_quota_chip: false
+show_thinking: true
+show_titlebar_profile: false
+show_token_usage: true
+show_tps: true
+show_webhook_sessions: false
+sidebar_density: compact
+simplified_tool_calling: true
+skin: default
+sound_enabled: false
+structured_code_auto_tree_lines: 10
+structured_code_default_view: auto
+sync_to_insights: false
+tab_order: []
+terminal_auto_expand_on_output: false
+theme: dark
+timezone: Asia/Yangon
+tool_slimmer:
+  aliases:
+    browse:
+      - browser
+      - navigate
+      - url
+      - website
+    deploy:
+      - publish
+      - release
+      - terminal
+  always_exclude: []
+  always_include:
+    - terminal
+    - read_file
+    - write_file
+    - patch
+    - search_files
+  disabled_toolsets: []
+  dry_run: false
+  enabled: true
+  fail_open: true
+  include_mcp_tools: true
+  include_native_tools: true
+  log_decisions: true
+  min_estimated_reduction_percent: 5
+  min_score: 0.25
+  min_total_tools: 0
+  mode: keyword
+  never_defer:
+    - terminal
+    - read_file
+  profiles:
+    cli:
+      always_include:
+        - terminal
+        - read_file
+        - write_file
+        - patch
+        - search_files
+      top_k: 8
+    cron:
+      always_include:
+        - terminal
+        - read_file
+        - search_files
+      top_k: 10
+    slack:
+      always_exclude: []
+      always_include:
+        - memory
+        - read_file
+        - search_files
+      top_k: 6
+    telegram:
+      always_exclude:
+        - terminal
+      always_include:
+        - memory
+      top_k: 4
+    webhook:
+      always_include: []
+      top_k: 8
+  top_k: 8
+toolsets:
+  - hermes-cli
+  - web
+update:
+  installs:
+    580c14c79288b426:
+      path: D:\hermes-world\hermes-runtime\hermes\hermes-agent
+      channel: main
+update_channel: every commit
+video_gen:
+  model: ByteDance/Seedance-1.5-Pro
+  provider: deepinfra
+virtualize_transcript: false
+virtualize_transcript_optin: false
+web:
+  backend: tinyfish
+  extract_backend: firecrawl
+  search_backend: firecrawl
+whats_new_summary_enabled: true
+worklog_details_expanded_default: false
+workspace_todos_tab: true
+worktree: false
+worktree_sync: false
+command_allowlist:
+  - script execution via -e/-c flag
+_left_core_scoped:
+  - homeassistant
